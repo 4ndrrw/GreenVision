@@ -40,7 +40,20 @@
     </div>
 
     <form id="registerForm" method="POST" action="/register" class="space-y-5" novalidate>
-      
+
+      <!-- --- Flash Messages --- -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="space-y-2">
+            {% for category, message in messages %}
+              <p class="text-sm {% if category == 'success' %}text-emerald-600{% else %}text-red-500{% endif %} font-semibold fade-error">
+                {{ message }}
+              </p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
       <div id="usernameGroup" class="space-y-2">
         <label class="text-sm font-semibold text-emerald-900">Username</label>
         <div class="relative">

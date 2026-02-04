@@ -223,7 +223,7 @@
                      hover:-translate-y-0.5 hover:bg-emerald-700
                      active:scale-[0.97] transition-all duration-200"
             >
-              Sign Up
+              Register
             </a>
           {% endif %}
 
@@ -232,11 +232,29 @@
     </div>
   </nav>
 
-  <!-- ---------- Main Content Area ---------- -->
-  <!-- Padding top accounts for fixed navbar height -->
-  <main class="max-w-[85rem] mx-auto px-8 pt-32 pb-14">
-    {% block content %}{% endblock %}
-  </main>
+  <body class="bg-gradient-to-b from-emerald-50 via-white to-white text-gray-900 min-h-screen antialiased">
+
+    <main class="max-w-[85rem] mx-auto px-8 pt-32 pb-14">
+      
+      <div class="max-w-md mx-auto mb-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="p-4 mb-4 text-sm rounded-2xl border animate-fade-in
+                {% if category == 'success' or 'register_success' in category or 'login_success' in category %} 
+                  bg-emerald-50 border-emerald-200 text-emerald-800 
+                {% else %} 
+                  bg-red-50 border-red-200 text-red-800 
+                {% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </div>
+
+      {% block content %}{% endblock %}
+    </main>
 
   <!-- ---------- Footer ---------- -->
   <footer class="border-t border-emerald-100 mt-20 pt-14 pb-10 text-gray-700 bg-emerald-50/30 backdrop-blur-sm">

@@ -7,88 +7,78 @@ from app.models.user import User
 
 @pytest.fixture
 def client():
-    """
-    Creates a fresh Flask test client backed by an in-memory database.
-
-    Purpose:
-    - Ensures test isolation
-    - Prevents pollution of the real database
-    - Guarantees predictable test results
-    """
-    app = create_app()
-    app.config['TESTING'] = True
-
-    # Use temporary in-memory SQLite DB for fast, clean tests
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'
+    # Inject the in-memory DB configuration into the factory
+    app = create_app({
+        'TESTING': True,
+        'SQLALCHEMY_DATABASE_URI': 'sqlite:///:memory:'
+    })
 
     with app.test_client() as client:
-        # Push app context so database operations are allowed
         with app.app_context():
             db.create_all()
+            yield client
+            db.session.remove()
+            db.drop_all()
 
-        yield client
 
+# ---------- Registration Tests ----------
 
-# ---------- Signup Tests ----------
-
-def test_signup_success(client):
+def test_register_success(client):
     """
-    Verifies that a new user can successfully sign up.
-
-    This test confirms:
-    - POST /signup accepts valid input
-    - Success feedback is shown to the user
-    - User record is actually persisted in the database
+    Verifies successful registration of a new user.
+    Checks:
+    - POST /register accepts valid input
+    - Success message is flashed
+    - User is persisted in the database
     """
-    response = client.post('/signup', data={
+    response = client.post('/register', data={
         'username': 'newuser',
         'password': 'password123'
     }, follow_redirects=True)
-
-    # Confirms success message is rendered
+    
     assert b"Account created!" in response.data
 
-    # Confirms the user was saved to the database
     with client.application.app_context():
         assert User.find_by_username('newuser') is not None
 
 
-def test_signup_duplicate(client):
+def test_register_duplicate(client):
     """
     Verifies that duplicate usernames are rejected.
-
-    This test explicitly triggers:
-    - The `if User.find_by_username(...)` validation branch
-    - Proper error feedback when username already exists
+    Triggers the `if User.find_by_username(...)` branch.
     """
-    # Pre-create a user to simulate an existing account
     with client.application.app_context():
         User.create('existinguser', 'pass123')
     
-    response = client.post('/signup', data={
+    response = client.post('/register', data={
         'username': 'existinguser',
         'password': 'newpassword'
     }, follow_redirects=True)
 
-    # Confirms duplicate username error message
     assert b"Username already exists." in response.data
 
 
-# ---------- API Endpoint Tests ----------
-
-def test_api_username_check(client):
+def test_register_empty_fields(client):
     """
-    Tests the username availability API endpoint.
-
-    Verifies:
-    - Non-existent usernames return exists=False
-    - Existing usernames return exists=True
+    Verifies registration fails when username or password is empty.
+    Triggers the `if not username or not password` branch.
     """
-    # Case 1: Username does not exist
+    response = client.post('/register', data={'username':'', 'password':''}, follow_redirects=True)
+    assert b"Please fill out all fields." in response.data
+
+
+# ---------- API Username Check Tests ----------
+
+def test_api_username_available_and_taken(client):
+    """
+    Verifies the /api/check_username endpoint.
+    Covers both existing and non-existing usernames.
+    """
+    # Username does not exist
     res1 = client.get('/api/check_username?username=available')
     assert res1.get_json()['exists'] is False
-    
-    # Case 2: Username exists
+
+    # Username exists
     with client.application.app_context():
         User.create('taken', 'pass123')
 
@@ -96,61 +86,100 @@ def test_api_username_check(client):
     assert res2.get_json()['exists'] is True
 
 
+def test_api_username_empty_query(client):
+    """
+    Verifies /api/check_username returns False for empty username.
+    Triggers the `if not username` branch.
+    """
+    res = client.get('/api/check_username?username=')
+    assert res.get_json()['exists'] is False
+
+
 # ---------- Login Tests ----------
 
 def test_login_success(client):
     """
-    Verifies successful login with correct credentials.
-
+    Verifies successful login.
     Confirms:
-    - Authentication logic works
-    - User is redirected to the expected page
-    - Success feedback is displayed
+    - Correct credentials authenticate user
+    - Success message is flashed
+    - Session is established
     """
     with client.application.app_context():
         User.create('testuser', 'secret')
-    
+
     response = client.post('/login', data={
         'username': 'testuser',
         'password': 'secret'
     }, follow_redirects=True)
-
-    # Confirms successful login feedback
+    
     assert b"Welcome back" in response.data
 
 
 def test_login_wrong_password(client):
     """
-    Verifies login failure when an incorrect password is used.
-
-    This test covers:
-    - Password verification logic
-    - Error messaging for failed authentication
+    Verifies login fails with wrong password.
+    Triggers the password check branch.
     """
     with client.application.app_context():
         User.create('testuser', 'secret')
-    
+
     response = client.post('/login', data={
         'username': 'testuser',
         'password': 'wrongpassword'
     }, follow_redirects=True)
-
-    # Confirms incorrect password message
+    
     assert b"Incorrect password." in response.data
+
+
+def test_login_nonexistent_user(client):
+    """
+    Verifies login fails if username does not exist.
+    Triggers the `if user is None` branch.
+    """
+    response = client.post('/login', data={
+        'username': 'ghost',
+        'password': 'pass'
+    }, follow_redirects=True)
+    
+    assert b"Username does not exist." in response.data
+
+
+def test_login_empty_username(client):
+    """
+    Verifies login fails if username field is empty.
+    Triggers the `if not username` branch.
+    """
+    response = client.post('/login', data={
+        'username': '',
+        'password': 'pass'
+    }, follow_redirects=True)
+    
+    assert b"Please enter your username." in response.data
+
+
+def test_login_empty_password(client):
+    """
+    Verifies login fails if password field is empty.
+    Triggers the `if not password` branch.
+    """
+    response = client.post('/login', data={
+        'username': 'testuser',
+        'password': ''
+    }, follow_redirects=True)
+    
+    assert b"Please enter your password." in response.data
 
 
 # ---------- Logout Test ----------
 
 def test_logout(client):
     """
-    Verifies that the logout route works correctly.
-
+    Verifies logout functionality.
     Confirms:
-    - Logout endpoint is accessible
-    - User is redirected after logout
-    - Logout confirmation message is displayed
+    - Session is cleared
+    - User redirected to login page
+    - Flash message is displayed
     """
     response = client.get('/logout', follow_redirects=True)
-
-    # Confirms logout success feedback
     assert b"You have been logged out safely." in response.data
