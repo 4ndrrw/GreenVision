@@ -1,0 +1,33 @@
+# --- Python and Flask ---
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.flaskenv
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Database (SQLite) ---
+# We ignore the local database to ensure the GitLab server starts with a clean slate
+instance/
+*.db
+
+# --- Testing and Coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+tests/results/
+
+# --- IDE and System Files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Large Files & Logs ---
+*.log
+static/uploads/*
+!static/uploads/.gitkeep
