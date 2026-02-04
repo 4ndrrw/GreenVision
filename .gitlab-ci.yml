@@ -1,0 +1,13 @@
+stages:
+  - test
+
+run_unit_tests:
+  stage: test
+  image: python:3.10-slim
+  before_script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    # Point pytest to the root tests folder
+    - python -m pytest -v --cov=app tests/
+  coverage: '/TOTAL.*\s+(\d+%) /'
