@@ -1,13 +1,32 @@
+# Define the order of operations for the pipeline
 stages:
   - test
 
+# Define the job that runs your Python tests
 run_unit_tests:
   stage: test
+  # Use a lightweight Python image to speed up the build process
   image: python:3.10-slim
+  
+  # Prepare the environment before running scripts
   before_script:
     - pip install --upgrade pip
     - pip install -r requirements.txt
+  
+  # The actual execution logic
   script:
-    # Point pytest to the root tests folder
+    # 1. Run pytest in verbose mode (-v)
+    # 2. Generate a coverage report for the 'app' package (--cov=app)
+    # 3. Target the 'tests/' folder at the project root
     - python -m pytest -v --cov=app tests/
-  coverage: '/TOTAL.*\s+(\d+%) /'
+    
+  # Regex to extract the total coverage percentage from the terminal output
+  # This allows GitLab to display the "60-70%" metric on your project dashboard
+  coverage: '/TOTAL.*\s+(\d+[\d\.]*%)/'
+
+  # Optional: Keep the test results as an artifact for 1 week
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    expire_in: 7 days

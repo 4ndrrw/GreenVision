@@ -1,0 +1,212 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+  /* Interaction Animations */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+  .shake { animation: shake 0.3s ease; }
+
+  .fade-error { animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Focus States */
+  .input-focus:focus {
+    outline: none;
+    border-color: #10b981; /* emerald-500 */
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  }
+</style>
+
+<div class="flex justify-center items-center py-10">
+  <div class="w-full max-w-md bg-white border border-emerald-100 rounded-[28px] shadow-[0_40px_90px_-60px_rgba(6,78,59,0.3)] p-8 md:p-10 space-y-7 animate-fade-up">
+
+    <div class="space-y-2 text-center">
+      <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-emerald-50 mb-2">
+        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl md:text-3xl font-bold text-emerald-900">Join GreenVision</h2>
+      <p class="text-sm text-gray-500">Create an account to track your vegetable classification history.</p>
+    </div>
+
+    <form id="registerForm" method="POST" action="/register" class="space-y-5" novalidate>
+      
+      <div id="usernameGroup" class="space-y-2">
+        <label class="text-sm font-semibold text-emerald-900">Username</label>
+        <div class="relative">
+          <input id="username" name="username" type="text" placeholder="choose_username" autocomplete="off"
+                 class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm input-focus transition-all" />
+        </div>
+        <p id="usernameStatus" class="text-[10px] mt-1 text-gray-400 uppercase tracking-wider font-medium">
+          Choose a unique name for your account.
+        </p>
+      </div>
+
+      <div id="passwordGroup" class="space-y-2">
+        <label class="text-sm font-semibold text-emerald-900">Password</label>
+        <div class="relative">
+          <input id="password" name="password" type="password" placeholder="••••••••"
+                 class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm pr-12 input-focus transition-all" />
+          
+          <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-emerald-600 transition-colors"
+                  onclick="toggleVisibility('password','passIcon')" tabindex="-1">
+            <svg id="passIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 3l18 18M10.584 10.587A2 2 0 0 0 12 14a2 2 0 0 0 1.414-.586M9.88 4.586A9.557 9.557 0 0 1 12 4.25c4.5 0 8.25 2.75 10 6.75a10.523 10.523 0 0 1-1.695 2.582M6.228 6.228C4.37 7.342 2.95 9.138 2 11c1.75 4 5.5 6.75 10 6.75 1.184 0 2.324-.18 3.4-.515" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-2 flex items-center justify-between text-[10px] uppercase tracking-widest font-bold">
+          <div class="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden mr-4">
+            <div id="passwordStrengthBar" class="h-full w-0 bg-red-400 transition-all duration-300"></div>
+          </div>
+          <span id="passwordStrengthText" class="text-gray-400 whitespace-nowrap">Too Short</span>
+        </div>
+        <p id="passwordError" class="text-xs text-red-500 hidden fade-error mt-1"></p>
+      </div>
+
+      <div id="confirmGroup" class="space-y-2">
+        <label class="text-sm font-semibold text-emerald-900">Confirm Password</label>
+        <div class="relative">
+          <input id="confirm_password" type="password" placeholder="••••••••"
+                 class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm pr-12 input-focus transition-all" />
+          
+          <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-emerald-600 transition-colors"
+                  onclick="toggleVisibility('confirm_password','confIcon')" tabindex="-1">
+            <svg id="confIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 3l18 18M10.584 10.587A2 2 0 0 0 12 14a2 2 0 0 0 1.414-.586M9.88 4.586A9.557 9.557 0 0 1 12 4.25c4.5 0 8.25 2.75 10 6.75a10.523 10.523 0 0 1-1.695 2.582M6.228 6.228C4.37 7.342 2.95 9.138 2 11c1.75 4 5.5 6.75 10 6.75 1.184 0 2.324-.18 3.4-.515" />
+            </svg>
+          </button>
+        </div>
+        <p id="confirmError" class="mt-1 text-xs text-red-500 hidden fade-error">Passwords do not match</p>
+        <p id="confirmSuccess" class="mt-1 text-xs text-emerald-600 hidden fade-error">✓ Passwords match</p>
+      </div>
+
+      <button class="w-full bg-emerald-600 text-white py-3.5 rounded-xl text-sm font-bold shadow-md shadow-emerald-100 transition-all hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-[0.98]">
+        Create Account
+      </button>
+
+      <div class="flex items-center gap-4 text-[10px] text-gray-400 uppercase tracking-widest pt-2">
+        <span class="flex-1 h-px bg-gray-100"></span>
+        <span>Other Methods</span>
+        <span class="flex-1 h-px bg-gray-100"></span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" class="flex items-center justify-center py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="h-5 w-5" />
+        </button>
+        <button type="button" class="flex items-center justify-center py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" class="h-5 w-5" />
+        </button>
+      </div>
+    </form>
+
+    <div class="pt-2 text-center">
+      <p class="text-sm text-gray-500 mb-3">Already have an account?</p>
+      <a href="/login" class="inline-block w-full px-4 py-3 rounded-xl border border-emerald-600 text-sm font-bold text-emerald-600 hover:bg-emerald-50 transition-all">
+        Sign In to GreenVision
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* --- Element Selectors --- */
+  const usernameInput = document.getElementById('username');
+  const usernameStatus = document.getElementById('usernameStatus');
+  const passwordInput = document.getElementById('password');
+  const confirmInput = document.getElementById('confirm_password');
+  const strengthBar = document.getElementById('passwordStrengthBar');
+  const strengthText = document.getElementById('passwordStrengthText');
+  const registerForm = document.getElementById('registerForm');
+
+  /* --- Toggle Password Visibility --- */
+  function toggleVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    
+    icon.innerHTML = isHidden 
+      ? '<path d="M2 12s3.5-6.5 10-6.5 10 6.5 10 6.5-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/>' 
+      : '<path d="M3 3l18 18M10.584 10.587A2 2 0 0 0 12 14a2 2 0 0 0 1.414-.586M9.88 4.586A9.557 9.557 0 0 1 12 4.25c4.5 0 8.25 2.75 10 6.75a10.523 10.523 0 0 1-1.695 2.582M6.228 6.228C4.37 7.342 2.95 9.138 2 11c1.75 4 5.5 6.75 10 6.75 1.184 0 2.324-.18 3.4-.515" />';
+  }
+
+  /* --- Live Username Check --- */
+  let checkTimeout = null;
+  usernameInput.addEventListener('input', () => {
+    clearTimeout(checkTimeout);
+    const value = usernameInput.value.trim();
+    
+    if (!value) {
+      usernameStatus.textContent = 'Choose a unique name for your account.';
+      usernameStatus.className = 'text-[10px] mt-1 text-gray-400 uppercase tracking-wider font-medium';
+      return;
+    }
+
+    usernameStatus.textContent = 'Verifying...';
+    checkTimeout = setTimeout(() => {
+      fetch(`/api/check_username?username=${encodeURIComponent(value)}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.exists) {
+            usernameStatus.textContent = 'Username Unavailable';
+            usernameStatus.className = 'text-[10px] mt-1 text-red-500 uppercase tracking-wider font-bold';
+          } else {
+            usernameStatus.textContent = '✓ Username Available';
+            usernameStatus.className = 'text-[10px] mt-1 text-emerald-500 uppercase tracking-wider font-bold';
+          }
+        });
+    }, 400);
+  });
+
+  /* --- Password Strength Logic --- */
+  passwordInput.addEventListener('input', () => {
+    const val = passwordInput.value;
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val) && val.length >= 8) score++;
+
+    const widths = ['33%', '66%', '100%'];
+    const colors = ['bg-red-400', 'bg-amber-400', 'bg-emerald-500'];
+    const labels = ['Weak', 'Fair', 'Strong'];
+
+    if (val.length === 0) {
+      strengthBar.style.width = '0';
+      strengthText.textContent = 'Too Short';
+    } else {
+      const idx = Math.min(score, 2);
+      strengthBar.style.width = widths[idx];
+      strengthBar.className = `h-full ${colors[idx]} transition-all duration-300`;
+      strengthText.textContent = labels[idx];
+    }
+  });
+
+  /* --- Form Validation --- */
+  registerForm.addEventListener('submit', (e) => {
+    let isValid = true;
+    
+    if (passwordInput.value !== confirmInput.value) {
+      isValid = false;
+      document.getElementById('confirmGroup').classList.add('shake');
+      setTimeout(() => document.getElementById('confirmGroup').classList.remove('shake'), 400);
+    }
+
+    if (!isValid) e.preventDefault();
+  });
+</script>
+
+{% endblock %}

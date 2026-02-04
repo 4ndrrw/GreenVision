@@ -1,14 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- 
+  Utility style to prevent Alpine.js flash of uninitialized content.
+  Elements with x-cloak stay hidden until Alpine is fully loaded.
+-->
 <style>[x-cloak] { display: none !important; }</style>
+
+<!-- Alpine.js (used for lightweight interactivity if needed) -->
 <script defer src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js"></script>
+
 <head>
   <meta charset="UTF-8">
+
+  <!-- Ensures responsive scaling on mobile devices -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Dynamic page title with fallback -->
   <title>{{ title or "GreenVision AI | Vegetable Classifier" }}</title>
 
+  <!-- Tailwind CSS CDN for utility-first styling -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Google Fonts: Inter for modern, clean UI typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -17,54 +31,75 @@
   >
 
   <style>
+    /* 
+      Root-level design tokens and browser hints 
+      color-scheme helps browsers render form controls correctly
+    */
     :root {
       color-scheme: light;
       --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* Base font stack for consistent typography across platforms */
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
         "SF Pro Text", "Segoe UI", sans-serif;
     }
 
-    /* Shared animation utilities */
+    /* ---------- Shared animation utility classes ---------- */
+
+    /* Fade in while moving upward */
     .animate-fade-up {
       opacity: 0;
       transform: translateY(12px);
       animation: fadeUp 0.7s var(--ease-soft) forwards;
     }
+
+    /* Simple opacity fade-in */
     .animate-fade {
       opacity: 0;
       animation: fadeIn 0.75s var(--ease-soft) forwards;
     }
+
+    /* Slight scale + vertical motion for emphasis elements */
     .animate-pop {
       opacity: 0;
       transform: translateY(8px) scale(0.97);
       animation: popIn 0.65s var(--ease-soft) forwards;
     }
+
+    /* Staggered animation delays for sequential reveals */
     .animate-delay-1 { animation-delay: 0.12s; }
     .animate-delay-2 { animation-delay: 0.24s; }
     .animate-delay-3 { animation-delay: 0.36s; }
     .animate-delay-4 { animation-delay: 0.48s; }
 
+    /* ---------- Keyframe definitions ---------- */
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+
     @keyframes fadeIn {
       from { opacity: 0; }
       to   { opacity: 1; }
     }
+
     @keyframes popIn {
       from { opacity: 0; transform: translateY(10px) scale(0.96); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    /* Used for navbar entrance animation */
     @keyframes fadeDown {
       from { opacity: 0; transform: translateY(-10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* NAV: entrance + scroll-state */
+    /* ---------- Navigation styling ---------- */
+
+    /* Initial nav entrance animation */
     nav.primary-nav {
       opacity: 0;
       animation: fadeDown 0.6s var(--ease-soft) forwards;
@@ -73,6 +108,8 @@
         background-color 220ms var(--ease-soft),
         border-color 220ms var(--ease-soft);
     }
+
+    /* Applied once user scrolls — creates floating glass effect */
     nav.primary-nav.nav-scrolled .nav-pill {
       background-color: rgba(255, 255, 255, 0.92);
       border-color: rgba(16, 185, 129, 0.2);
@@ -80,9 +117,11 @@
       backdrop-filter: blur(28px);
     }
 
+    /* Enables animated underline effect on nav links */
     nav.primary-nav a {
       position: relative;
     }
+
     nav.primary-nav a::after {
       content: "";
       position: absolute;
@@ -93,12 +132,16 @@
       background: #059669; /* emerald-600 */
       transition: width 200ms var(--ease-soft), left 200ms var(--ease-soft);
     }
+
+    /* Underline expands from center on hover */
     nav.primary-nav a:hover::after {
       width: 100%;
       left: 0;
     }
 
-    /* Scroll reveal */
+    /* ---------- Scroll-based reveal animations ---------- */
+
+    /* Hidden by default until scrolled into view */
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(18px);
@@ -106,6 +149,8 @@
         opacity 700ms var(--ease-soft),
         transform 700ms var(--ease-soft);
     }
+
+    /* Activated via IntersectionObserver */
     .reveal-on-scroll.is-visible {
       opacity: 1;
       transform: translateY(0);
@@ -115,17 +160,21 @@
 
 <body class="bg-gradient-to-b from-emerald-50 via-white to-white text-gray-900 min-h-screen antialiased">
 
+  <!-- ---------- Primary Navigation Bar ---------- -->
   <nav class="primary-nav w-full fixed top-0 z-50 mt-6">
     <div class="max-w-[90rem] mx-auto px-4">
 
+      <!-- Glassmorphic nav container -->
       <div
         class="nav-pill flex items-center justify-between
                px-8 py-3 rounded-full border border-gray-200/70
                bg-white/60 backdrop-blur-xl
                shadow-[0_14px_40px_-28px_rgba(6,78,59,0.35)]
                transition-all duration-300">
-        
+
+        <!-- Brand logo + name -->
         <div class="flex items-center gap-2">
+          <!-- SVG logo: layered circles to suggest AI vision -->
           <svg
             class="h-9 w-9"
             viewBox="0 0 40 40"
@@ -133,14 +182,17 @@
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <circle cx="20" cy="20" r="20" fill="#10B981" /> <circle cx="20" cy="20" r="12" fill="white" fill-opacity="0.92" />
-            <circle cx="20" cy="20" r="4" fill="#064E3B" /> </svg>
+            <circle cx="20" cy="20" r="20" fill="#10B981" />
+            <circle cx="20" cy="20" r="12" fill="white" fill-opacity="0.92" />
+            <circle cx="20" cy="20" r="4" fill="#064E3B" />
+          </svg>
 
           <span class="font-bold tracking-tight text-emerald-900">
             GreenVision AI
           </span>
         </div>
 
+        <!-- Navigation links -->
         <div class="flex items-center space-x-8 text-sm font-medium">
 
           <a href="/" class="text-gray-600 hover:text-emerald-700 transition-colors">
@@ -151,6 +203,7 @@
             Predict
           </a>
 
+          <!-- Conditional rendering based on user session -->
           {% if session.get("user_id") %}
             <a
               href="/logout"
@@ -165,7 +218,7 @@
               Login
             </a>
             <a 
-              href="/signup" 
+              href="/register" 
               class="px-5 py-2 bg-emerald-600 text-white rounded-full shadow-md
                      hover:-translate-y-0.5 hover:bg-emerald-700
                      active:scale-[0.97] transition-all duration-200"
@@ -176,22 +229,22 @@
 
         </div>
       </div>
-
     </div>
   </nav>
 
-
+  <!-- ---------- Main Content Area ---------- -->
+  <!-- Padding top accounts for fixed navbar height -->
   <main class="max-w-[85rem] mx-auto px-8 pt-32 pb-14">
     {% block content %}{% endblock %}
   </main>
 
-
-
+  <!-- ---------- Footer ---------- -->
   <footer class="border-t border-emerald-100 mt-20 pt-14 pb-10 text-gray-700 bg-emerald-50/30 backdrop-blur-sm">
     <div class="max-w-[90rem] mx-auto px-6">
 
       <div class="flex flex-wrap justify-between items-start gap-10">
 
+        <!-- Brand summary -->
         <div class="max-w-lg">
           <div class="flex items-center gap-3 mb-3">
             <svg
@@ -216,6 +269,7 @@
           </p>
         </div>
 
+        <!-- Legal + disclaimer text -->
         <div class="max-w-xl text-right md:text-left mt-4 text-[10px] text-gray-400 leading-relaxed">
           <p>© 2026 GreenVision AI. All rights reserved.</p>
 
@@ -227,25 +281,34 @@
 
       </div>
 
+      <!-- Visual separator -->
       <div class="border-t border-emerald-100/60 mt-10"></div>
 
     </div>
   </footer>
 
-
-
+  <!-- ---------- Client-side Behaviour Scripts ---------- -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const nav = document.querySelector("nav.primary-nav");
+
+      /* 
+        Toggles navbar scroll state to enhance contrast and depth
+      */
       const onScroll = () => {
         if (window.scrollY > 10) nav.classList.add("nav-scrolled");
         else nav.classList.remove("nav-scrolled");
       };
+
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
-      // Reveal animations
+      /*
+        Reveal elements as they enter viewport using IntersectionObserver
+        Improves performance compared to scroll listeners
+      */
       const revealEls = document.querySelectorAll(".reveal-on-scroll");
+
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver(
           entries => {
@@ -258,8 +321,10 @@
           },
           { threshold: 0.15 }
         );
+
         revealEls.forEach(el => obs.observe(el));
       } else {
+        /* Fallback for older browsers */
         revealEls.forEach(el => el.classList.add("is-visible"));
       }
     });
