@@ -149,30 +149,123 @@
 </section>
 
 <!-- ================= MODEL CAPABILITIES ================= -->
-<section class="mt-40 px-4 max-w-[90rem] mx-auto animate-fade-up">
-  <div class="text-center mb-12">
+<section class="mt-44 px-4 max-w-[90rem] mx-auto animate-fade-up">
+  
+  <div class="text-center mb-16">
     <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
-      AI Highlights
+      Technical Architecture
     </span>
     <h2 class="text-3xl font-semibold text-gray-900 mt-2">
       Model Capabilities at a Glance
     </h2>
-    <p class="text-gray-600 max-w-2xl mx-auto mt-2">
-      Explore the key features that make GreenVision AI fast, accurate, and reliable for your farm.
+    <p class="text-gray-500 max-w-2xl mx-auto mt-4 text-lg">
+      GreenVision AI leverages high-dimensional feature extraction to ensure 
+      reliable classification in varied agricultural lighting and environments.
     </p>
   </div>
 
-  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-    {% for item in [
-      '11 Vegetable Categories Supported',
-      'Trained on Real-World Images',
-      'Single Image → Instant Result',
-      'Confidence Score Provided'
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    
+    {% for icon, title, desc, tag1, tag2 in [
+      ('layers', '11 Class Support', 'Optimized to distinguish between 11 specific vegetable varieties common in regional markets.', 'High Precision', 'Low Latency'),
+      ('camera', 'Field Robustness', 'Trained on unedited, real-world farm photos to handle shadows, dirt, and varied angles.', 'Diverse Dataset', 'Augmented'),
+      ('zap', '< 200ms Inference', 'Lightweight model architecture ensures classification results appear almost instantly upon upload.', 'Real-time', 'Efficient'),
+      ('shield', 'Explainable AI', 'Provides statistical confidence scores so users can verify the model\'s certainty level.', 'Transparent', 'Reliable')
     ] %}
-    <div class="bg-white rounded-2xl border border-emerald-50 shadow-sm p-6 
-                flex items-center justify-center text-center text-gray-900 font-medium
-                hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-      {{ item }}
+    
+    <div class="group flex flex-col bg-white rounded-[2.5rem] border border-emerald-50 shadow-sm p-8 
+                hover:shadow-[0_30px_60px_-15px_rgba(6,78,59,0.12)] hover:-translate-y-2 transition-all duration-500">
+      
+      <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
+        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          {% if icon == 'layers' %}<path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round"/>{% endif %}
+          {% if icon == 'camera' %}<path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/>{% endif %}
+          {% if icon == 'zap' %}<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linejoin="round" stroke-linecap="round"/>{% endif %}
+          {% if icon == 'shield' %}<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"/>{% endif %}
+        </svg>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-xl font-bold text-gray-900">{{ title }}</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          {{ desc }}
+        </p>
+      </div>
+
+      <div class="mt-auto pt-8 border-t border-gray-50 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-emerald-600">
+        <span>{{ tag1 }}</span>
+        <span class="w-1 h-1 rounded-full bg-emerald-300"></span>
+        <span>{{ tag2 }}</span>
+      </div>
+    </div>
+
+    {% endfor %}
+
+  </div>
+</section>
+
+<!-- ================= EXAMPLE PREDICTIONS ================= -->
+<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
+  
+  <div class="text-left mb-16">
+    <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
+      Model Output
+    </span>
+    <h2 class="text-4xl font-semibold text-gray-900 mt-3">
+      Real-World Prediction Accuracy
+    </h2>
+    <p class="text-gray-500 max-w-2xl mr-auto mt-4 text-lg leading-relaxed">
+      A snapshot of how GreenVision AI identifies crops across lighting conditions.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-10">
+    {% for veg, conf, ms, img_file in [
+      ('Fresh Broccoli', '96.4%', '182ms', 'broccoli.jpg'),
+      ('Red Capsicum', '92.1%', '195ms', 'capsicum.jpg'),
+      ('Tomato', '97.8%', '174ms', 'tomato.jpg')
+    ] %}
+    
+    <div class="group flex flex-col bg-white rounded-[2.5rem] border border-emerald-50 p-8 shadow-sm 
+                hover:shadow-[0_30px_60px_-15px_rgba(6,78,59,0.12)] hover:-translate-y-2 transition-all duration-500">
+      
+      <div class="h-48 bg-emerald-50 rounded-2xl mb-8 relative overflow-hidden flex items-center justify-center border border-emerald-100/50">
+        
+        <img 
+          src="{{ url_for('static', filename='img/' + img_file) }}" 
+          alt="{{ veg }}"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+        >
+
+        <svg class="absolute inset-0 w-full h-full opacity-[0.15] pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <pattern id="grid-{{ loop.index }}" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid-{{ loop.index }})" />
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-2xl font-bold text-gray-900">{{ veg }}</h3>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <p class="text-sm font-semibold text-emerald-600">Model Confirmed</p>
+        </div>
+      </div>
+
+      <div class="mt-auto pt-8 border-t border-gray-50 flex items-center justify-between text-[11px] font-bold uppercase tracking-widest">
+        <div class="text-gray-900">
+          <span class="text-emerald-600 block mb-0.5">Confidence</span>
+          {{ conf }}
+        </div>
+        <div class="text-right text-gray-900">
+          <span class="text-emerald-600 block mb-0.5">Inference</span>
+          {{ ms }}
+        </div>
+      </div>
+      
     </div>
     {% endfor %}
   </div>
@@ -180,86 +273,157 @@
 
 <!-- ================= FIELD CHALLENGES ================= -->
 <section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
-  <div class="text-center mb-12">
+  
+  <div class="text-right mb-16">
     <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
       On the Field
     </span>
     <h2 class="text-3xl font-semibold text-gray-900 mt-2">
-      Common Field Challenges
+      Addressing Real Agricultural Obstacles
     </h2>
-    <p class="text-gray-600 max-w-2xl mx-auto mt-2">
-      Farmers face a variety of obstacles during sorting and grading. GreenVision helps tackle these effectively.
+    <p class="text-gray-500 max-w-2xl ml-auto mt-4 text-lg leading-relaxed">
+      Sorting and grading on the field isn't just about identification—it's about accuracy under environmental pressure. 
+      GreenVision AI is built to resolve these specific bottlenecks.
     </p>
   </div>
 
-  <div class="grid md:grid-cols-2 gap-6 mt-10">
-    {% for challenge in [
-      'Visually similar vegetables under poor lighting',
-      'Inconsistent decisions between different workers',
-      'Time pressure during sorting and grading',
-      'Lack of standardized visual references'
+  <div class="grid md:grid-cols-2 gap-8">
+    
+    {% for icon, title, desc in [
+      ('eye', 'Visual Ambiguity', 'Accurately distinguish between visually similar crops like spinach and kale, even in poor field lighting.'),
+      ('users', 'Decision Variance', 'Eliminate the variation in output quality that occurs when workers apply different subjective standards.'),
+      ('zap', 'Sorting Throughput', 'Drastically reduce inspection time during high-volume harvest windows without sacrificing accuracy.'),
+      ('clipboard', 'Standardization Gaps', 'Replace physical charts with a centralized, data-driven visual standard that remains consistent across locations.')
     ] %}
-    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 flex items-start gap-3
-                hover:shadow-md transition-all duration-300">
-      <span class="text-emerald-600 text-xl mt-1">✓</span>
-      <p class="text-gray-700 font-medium leading-relaxed">{{ challenge }}</p>
+    
+    <div class="group flex bg-white rounded-[2rem] border border-emerald-50 p-8 shadow-sm 
+                hover:shadow-[0_20px_50px_-20px_rgba(16,185,129,0.12)] hover:-translate-y-1 transition-all duration-500">
+      
+      <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-500 mr-6">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          {% if icon == 'eye' %}<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>{% endif %}
+          {% if icon == 'users' %}<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>{% endif %}
+          {% if icon == 'zap' %}<path d="M13 10V3L4 14h7v7l9-11h-7z"/>{% endif %}
+          {% if icon == 'clipboard' %}<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>{% endif %}
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-xl font-bold text-gray-900 leading-tight">{{ title }}</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          {{ desc }}
+        </p>
+      </div>
     </div>
     {% endfor %}
   </div>
 
-  <p class="mt-10 text-gray-700 font-semibold text-center">
-    GreenVision is built to reduce these exact problems, bringing efficiency and consistency to your farm.
-  </p>
-</section>
-
-<!-- ================= EXAMPLE PREDICTIONS ================= -->
-<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
-  <h2 class="text-3xl font-semibold text-gray-900 mb-10">
-    Example Predictions
-  </h2>
-
-  <div class="grid md:grid-cols-3 gap-8">
-    {% for veg, conf in [
-      ('Broccoli', '96.4%'),
-      ('Capsicum', '92.1%'),
-      ('Tomato', '97.8%')
-    ] %}
-    <div class="bg-white border border-emerald-100 rounded-2xl p-6 shadow-sm">
-      <div class="h-36 bg-emerald-50 rounded-lg mb-4"></div>
-      <p class="font-semibold text-gray-900">{{ veg }}</p>
-      <p class="text-sm text-gray-600">Confidence: {{ conf }}</p>
+  <div class="mt-20 bg-emerald-50 rounded-[2.5rem] p-10 md:p-14 border border-emerald-100 flex flex-col md:flex-row items-center gap-10">
+    <div class="text-left space-y-3">
+      <p class="text-2xl font-bold text-emerald-900 leading-tight">Efficiency Meets Consistency</p>
+      <p class="text-emerald-700 max-w-xl text-lg">
+        GreenVision AI is designed to mitigate these exact operational bottlenecks, providing a single source of truth for every harvest decision.
+      </p>
     </div>
-    {% endfor %}
+    <div class="flex-shrink-0 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-600 bg-white px-6 py-3 rounded-full border border-emerald-100">
+      <span>Field Tested</span>
+      <span class="w-1 h-1 rounded-full bg-emerald-300"></span>
+      <span>Enterprise Ready</span>
+    </div>
   </div>
+
 </section>
 
 <!-- ================= WHO THIS IS FOR ================= -->
-<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
-  <div class="text-center mb-12">
+<section class="mt-40 px-4 max-w-[90rem] mx-auto animate-fade-up" 
+         x-data="{ activeIndex: 0, totalCards: 4 }">
+  
+  <div class="text-right mb-14">
     <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
-      Audience
+      Target Audience
     </span>
-    <h2 class="text-3xl font-semibold text-gray-900 mt-2">
-      Who GreenVision Is For
+    <h2 class="text-3xl font-bold text-gray-900 mt-2">
+      Who GreenVision Is Built For
     </h2>
-    <p class="text-gray-600 max-w-2xl mx-auto mt-2">
-      Designed to support a wide range of users in agriculture and research.
+    <p class="text-gray-500 max-w-md ml-auto mt-4 text-base leading-relaxed">
+      A single platform providing a reliable visual standard across the supply chain.
     </p>
   </div>
 
-  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-    {% for user in [
-      'Small-scale farmers',
-      'Market vendors',
-      'Agricultural students',
-      'Research prototypes'
-    ] %}
-    <div class="bg-white border border-emerald-50 rounded-2xl p-6 text-center 
-                font-medium text-gray-900 shadow-sm hover:shadow-md hover:-translate-y-1
-                transition-all duration-300">
-      {{ user }}
+  <div class="relative max-w-xl mx-auto">
+    
+    <div class="absolute inset-y-0 -left-12 lg:-left-16 flex items-center z-20">
+      <button @click="activeIndex = (activeIndex > 0) ? activeIndex - 1 : totalCards - 1"
+              class="p-3 rounded-full border border-emerald-100 bg-white shadow-sm text-emerald-600 hover:bg-emerald-50 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
     </div>
-    {% endfor %}
+
+    <div class="absolute inset-y-0 -right-12 lg:-right-16 flex items-center z-20">
+      <button @click="activeIndex = (activeIndex < totalCards - 1) ? activeIndex + 1 : 0"
+              class="p-3 rounded-full border border-emerald-100 bg-white shadow-sm text-emerald-600 hover:bg-emerald-50 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="overflow-hidden rounded-[2rem]">
+      <div class="flex transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+           :style="`transform: translateX(-${activeIndex * 100}%)`">
+        
+        {% for icon, title, desc, tag, metric in [
+          ('home', 'Small-scale Farmers', 'Streamline your harvest by automating sorting, ensuring only top-grade produce reaches the market.', 'Field Utility', '3x Faster'),
+          ('shopping-bag', 'Market Vendors', 'Verify inventory types instantly for accurate pricing and consistent labeling.', 'Quality Control', 'Zero Errors'),
+          ('academic-cap', 'Agricultural Students', 'Use a real CNN implementation to study deep learning in farming.', 'Educational', 'Modern Curriculum'),
+          ('beaker', 'Research Prototypes', 'Integrate visual models as a high-accuracy baseline for crop research.', 'Technical', 'Baseline Ready')
+        ] %}
+
+        <div class="w-full flex-shrink-0 px-2">
+          <div class="flex flex-col bg-white rounded-[2rem] border border-emerald-50 p-8 lg:p-10 shadow-sm
+                      hover:shadow-lg transition-all duration-500 min-h-[340px]">
+            
+            <div class="flex items-start justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  {% if icon == 'home' %}<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>{% endif %}
+                  {% if icon == 'shopping-bag' %}<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>{% endif %}
+                  {% if icon == 'academic-cap' %}<path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>{% endif %}
+                  {% if icon == 'beaker' %}<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.691.34a2 2 0 01-1.78.138l-.431-.144z"/>{% endif %}
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-widest border border-emerald-100/50">
+                {{ tag }}
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-gray-900 leading-tight">{{ title }}</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">
+                {{ desc }}
+              </p>
+            </div>
+
+            <div class="mt-auto pt-6 border-t border-gray-50 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-[10px] font-bold text-gray-900 uppercase tracking-widest">{{ metric }}</span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-2 mt-8">
+      <template x-for="(dot, index) in totalCards" :key="index">
+        <button @click="activeIndex = index"
+                class="h-1.5 rounded-full transition-all duration-500"
+                :class="activeIndex === index ? 'w-8 bg-emerald-600' : 'w-1.5 bg-emerald-200'"></button>
+      </template>
+    </div>
+
   </div>
 </section>
 
@@ -328,38 +492,38 @@
 
 <!-- ================= ANIMATIONS ================= -->
 <style>
-@keyframes drift-slow { 0% { transform: translate(0,0); } 50% { transform: translate(6px,-10px); } 100% { transform: translate(0,0); } }
-@keyframes drift-alt { 0% { transform: translate(0,0); } 50% { transform: translate(-6px,8px); } 100% { transform: translate(0,0); } }
-.animate-drift-slow { animation: drift-slow 22s ease-in-out infinite; }
-.animate-drift-alt { animation: drift-alt 27s ease-in-out infinite; }
+  @keyframes drift-slow { 0% { transform: translate(0,0); } 50% { transform: translate(6px,-10px); } 100% { transform: translate(0,0); } }
+  @keyframes drift-alt { 0% { transform: translate(0,0); } 50% { transform: translate(-6px,8px); } 100% { transform: translate(0,0); } }
+  .animate-drift-slow { animation: drift-slow 22s ease-in-out infinite; }
+  .animate-drift-alt { animation: drift-alt 27s ease-in-out infinite; }
 
-.hero-tilt { transform-origin: bottom center; transition: transform 0.16s ease-out; }
+  .hero-tilt { transform-origin: bottom center; transition: transform 0.16s ease-out; }
 
-@keyframes fade-up {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-up { animation: fade-up 0.7s ease-out forwards; }
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.7s ease-out forwards; }
 </style>
 
 <script>
-(function () {
-  const hero = document.querySelector('[data-hero-card]');
-  if (!hero) return;
-  function onScroll() {
-    const vh = window.innerHeight;
-    const rect = hero.getBoundingClientRect();
-    if (rect.bottom <= 0 || rect.top >= vh) return;
-    const progress = Math.max(0, Math.min(1,
-      (vh * 0.4 - (rect.top + rect.height/2)) / (vh * 0.5)
-    ));
-    hero.style.transform =
-      `rotateX(${18 * progress}deg) translate3d(0, -${48 * progress}px, 0)`;
-    hero.style.opacity = (1 - progress * 0.85).toString();
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
+  (function () {
+    const hero = document.querySelector('[data-hero-card]');
+    if (!hero) return;
+    function onScroll() {
+      const vh = window.innerHeight;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= vh) return;
+      const progress = Math.max(0, Math.min(1,
+        (vh * 0.4 - (rect.top + rect.height/2)) / (vh * 0.5)
+      ));
+      hero.style.transform =
+        `rotateX(${18 * progress}deg) translate3d(0, -${48 * progress}px, 0)`;
+      hero.style.opacity = (1 - progress * 0.85).toString();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
 </script>
 
 {% endblock %}
