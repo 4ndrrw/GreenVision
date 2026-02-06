@@ -61,9 +61,9 @@
           <h1 class="text-6xl md:text-7xl font-semibold leading-tight
                      bg-gradient-to-r from-emerald-900 via-emerald-800 to-gray-900
                      bg-clip-text text-transparent">
-            Reliable Vegetable Classification
+            Vegetable Classification
             <br class="hidden md:block" />
-            for Real Farms
+            for Farmers
           </h1>
 
           <p class="text-xl text-gray-600 max-w-xl leading-relaxed">
@@ -119,50 +119,6 @@
   </div>
 </div>
 
-<!-- ================= QUICK DEMO ================= -->
-<section class="mt-36 px-4 max-w-[90rem] mx-auto animate-fade-up">
-  <div class="grid md:grid-cols-2 gap-16 items-center">
-
-    <div class="space-y-6">
-      <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
-        Interactive Preview
-      </span>
-      <h2 class="text-3xl font-semibold text-gray-900">
-        See how GreenVision analyzes crops
-      </h2>
-      <p class="text-gray-600 max-w-xl">
-        Upload a vegetable image to experience how our AI processes
-        real agricultural photos before producing a final classification.
-      </p>
-
-      <a href="/predict"
-         class="inline-flex items-center gap-2 px-7 py-3 rounded-full
-                bg-emerald-600 text-white font-medium hover:bg-emerald-700 transition">
-        Try the full classifier
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
-             viewBox="0 0 24 24"><path d="M5 12h14M13 5l6 7-6 7"/></svg>
-      </a>
-    </div>
-
-    <div class="bg-white rounded-3xl border border-emerald-100 shadow-xl p-8 space-y-5">
-      <div class="border-2 border-dashed border-emerald-200 rounded-xl p-10 text-center
-                  hover:bg-emerald-50 transition cursor-pointer">
-        <svg class="mx-auto w-10 h-10 text-emerald-600 mb-4" fill="none"
-             stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
-          <path d="M12 12V4m0 0L8 8m4-4l4 4"/>
-        </svg>
-        <p class="font-semibold text-gray-800">Upload a vegetable photo</p>
-        <p class="text-sm text-gray-500 mt-1">Field or market images supported</p>
-      </div>
-      <p class="text-center text-sm text-gray-500">
-        Sign in to save and review results
-      </p>
-    </div>
-
-  </div>
-</section>
-
 <!-- ================= WHY ================= -->
 <section class="mt-40 px-4 max-w-[90rem] mx-auto space-y-14 animate-fade-up">
   <div>
@@ -170,7 +126,7 @@
       Built for Farmers
     </span>
     <h2 class="text-3xl font-semibold text-gray-900 mt-2">
-      Why choose GreenVision AI?
+      Why Choose GreenVision AI?
     </h2>
     <p class="text-gray-600 max-w-2xl mt-2">
       Designed to solve everyday classification challenges faced on farms.
@@ -192,6 +148,121 @@
   </div>
 </section>
 
+<!-- ================= MODEL CAPABILITIES ================= -->
+<section class="mt-40 px-4 max-w-[90rem] mx-auto animate-fade-up">
+  <div class="text-center mb-12">
+    <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
+      AI Highlights
+    </span>
+    <h2 class="text-3xl font-semibold text-gray-900 mt-2">
+      Model Capabilities at a Glance
+    </h2>
+    <p class="text-gray-600 max-w-2xl mx-auto mt-2">
+      Explore the key features that make GreenVision AI fast, accurate, and reliable for your farm.
+    </p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+    {% for item in [
+      '11 Vegetable Categories Supported',
+      'Trained on Real-World Images',
+      'Single Image → Instant Result',
+      'Confidence Score Provided'
+    ] %}
+    <div class="bg-white rounded-2xl border border-emerald-50 shadow-sm p-6 
+                flex items-center justify-center text-center text-gray-900 font-medium
+                hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+      {{ item }}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ================= FIELD CHALLENGES ================= -->
+<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
+  <div class="text-center mb-12">
+    <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
+      On the Field
+    </span>
+    <h2 class="text-3xl font-semibold text-gray-900 mt-2">
+      Common Field Challenges
+    </h2>
+    <p class="text-gray-600 max-w-2xl mx-auto mt-2">
+      Farmers face a variety of obstacles during sorting and grading. GreenVision helps tackle these effectively.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 mt-10">
+    {% for challenge in [
+      'Visually similar vegetables under poor lighting',
+      'Inconsistent decisions between different workers',
+      'Time pressure during sorting and grading',
+      'Lack of standardized visual references'
+    ] %}
+    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 flex items-start gap-3
+                hover:shadow-md transition-all duration-300">
+      <span class="text-emerald-600 text-xl mt-1">✓</span>
+      <p class="text-gray-700 font-medium leading-relaxed">{{ challenge }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <p class="mt-10 text-gray-700 font-semibold text-center">
+    GreenVision is built to reduce these exact problems, bringing efficiency and consistency to your farm.
+  </p>
+</section>
+
+<!-- ================= EXAMPLE PREDICTIONS ================= -->
+<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
+  <h2 class="text-3xl font-semibold text-gray-900 mb-10">
+    Example Predictions
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    {% for veg, conf in [
+      ('Broccoli', '96.4%'),
+      ('Capsicum', '92.1%'),
+      ('Tomato', '97.8%')
+    ] %}
+    <div class="bg-white border border-emerald-100 rounded-2xl p-6 shadow-sm">
+      <div class="h-36 bg-emerald-50 rounded-lg mb-4"></div>
+      <p class="font-semibold text-gray-900">{{ veg }}</p>
+      <p class="text-sm text-gray-600">Confidence: {{ conf }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ================= WHO THIS IS FOR ================= -->
+<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
+  <div class="text-center mb-12">
+    <span class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
+      Audience
+    </span>
+    <h2 class="text-3xl font-semibold text-gray-900 mt-2">
+      Who GreenVision Is For
+    </h2>
+    <p class="text-gray-600 max-w-2xl mx-auto mt-2">
+      Designed to support a wide range of users in agriculture and research.
+    </p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+    {% for user in [
+      'Small-scale farmers',
+      'Market vendors',
+      'Agricultural students',
+      'Research prototypes'
+    ] %}
+    <div class="bg-white border border-emerald-50 rounded-2xl p-6 text-center 
+                font-medium text-gray-900 shadow-sm hover:shadow-md hover:-translate-y-1
+                transition-all duration-300">
+      {{ user }}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
 <!-- ================= TRANSPARENT AI ================= -->
 <section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
   <div class="grid md:grid-cols-2 gap-20 items-center">
@@ -201,7 +272,7 @@
         Transparent AI
       </span>
       <h2 class="text-3xl font-semibold text-gray-900">
-        Built for real agricultural conditions
+        Built for Real Agricultural Conditions
       </h2>
       <p class="text-gray-600 leading-relaxed">
         Trained on diverse datasets across lighting, angles, and environments —
@@ -217,7 +288,7 @@
 
     <div class="bg-emerald-50 rounded-3xl p-10 border border-emerald-100 shadow-inner">
       <p class="text-lg font-semibold text-emerald-900 mb-3">
-        Why this matters
+        Why this Matters
       </p>
       <p class="text-gray-700 leading-relaxed">
         Farmers don’t just need predictions — they need confidence.
@@ -231,7 +302,7 @@
 <!-- ================= CTA ================= -->
 <section class="mt-48 mb-56 px-4 max-w-[90rem] mx-auto text-center space-y-10 animate-fade-up">
   <h2 class="text-4xl font-semibold text-gray-900">
-    Make confident crop decisions with AI
+    Make Confident Crop Decisions with AI
   </h2>
   <p class="text-lg text-gray-600 max-w-2xl mx-auto">
     Join farmers using GreenVision to reduce errors,
