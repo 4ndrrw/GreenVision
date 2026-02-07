@@ -191,88 +191,99 @@
 </section>
 
 <script>
-function classificationHandler() {
-  return {
-    isAnalyzing: false,
-    imagePreview: null,
-    result: null,
+  function classificationHandler() {
+    return {
+      isAnalyzing: false,
+      imagePreview: null,
+      result: null,
 
-    async handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      async handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
 
-      this.imagePreview = URL.createObjectURL(file);
-      this.isAnalyzing = true;
-      this.result = null;
+        this.imagePreview = URL.createObjectURL(file);
+        this.isAnalyzing = true;
+        this.result = null;
 
-      const formData = new FormData();
-      formData.append('image', file);
+        const formData = new FormData();
+        formData.append('image', file);
 
-      try {
-        const response = await fetch('/api/predict', {
-          method: 'POST',
-          body: formData
-        });
-        const data = await response.json();
-        
-        if (data.status === 'success') {
-          // Delaying success slightly for "premium analysis feel"
-          setTimeout(() => {
-            this.result = data;
+        try {
+          // Updated to call your registered blueprint route
+          const response = await fetch('/api/predict', {
+            method: 'POST',
+            body: formData
+          });
+          const data = await response.json();
+          
+          if (data.status === 'success') {
+            setTimeout(() => {
+              this.result = data;
+              this.isAnalyzing = false;
+              
+              // This triggers the history table below to reload its data
+              window.dispatchEvent(new CustomEvent('refresh-history'));
+            }, 1500);
+          } else {
+            alert("Error: " + data.message);
             this.isAnalyzing = false;
-            // Trigger refresh of history table if component exists
-            window.dispatchEvent(new CustomEvent('new-prediction'));
-          }, 1500);
+          }
+        } catch (e) {
+          console.error("Analysis failed", e);
+          this.isAnalyzing = false;
         }
-      } catch (e) {
-        console.error("Analysis failed", e);
-        this.isAnalyzing = false;
-      }
-    },
-
-    resetSession() {
-      this.imagePreview = null;
-      this.result = null;
-    }
-  }
-}
-
-function historyTable() {
-  return {
-    page: 1,
-    perPage: 10,
-    sortDir: 'desc',
-    // Injects database records from Python list
-    records: [
-      {% for r in records %}
-      {
-        id: {{ r.id }},
-        prediction: "{{ r.label }}",
-        confidence: {{ r.confidence }},
-        date: "{{ r.timestamp.strftime('%Y-%m-%d %H:%M') if r.timestamp else 'N/A' }}",
-        image_url: "{{ r.image_path if r.image_path else '/static/img/placeholder.jpg' }}"
       },
-      {% endfor %}
-    ],
 
-    get totalPages() { return Math.ceil(this.records.length / this.perPage); },
-    get paginatedRecords() {
-      const sorted = [...this.records].sort((a,b) => 
-        this.sortDir === 'asc' ? a.confidence - b.confidence : b.confidence - a.confidence
-      );
-      return sorted.slice((this.page - 1) * this.perPage, this.page * this.perPage);
-    },
-    toggleSort() { this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc'; },
-    exportCSV() {
-      let csv = "ID,Prediction,Confidence,Date\n";
-      this.records.forEach(r => csv += `${r.id},${r.prediction},${r.confidence},${r.date}\n`);
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'greenvision_logs.csv'; a.click();
+      resetSession() {
+        this.imagePreview = null;
+        this.result = null;
+      }
     }
   }
-}
+
+  function historyTable() {
+    return {
+      page: 1,
+      perPage: 10,
+      sortDir: 'desc',
+      // Listening for the 'refresh-history' event to reload data
+      init() {
+        window.addEventListener('refresh-history', () => {
+          // In a real app, you would fetch() new records here.
+          // For now, we trigger a page reload to show the new DB entry.
+          window.location.reload(); 
+        });
+      },
+      records: [
+        {% for r in records %}
+        {
+          id: {{ r.id }},
+          prediction: "{{ r.label }}",
+          confidence: {{ r.confidence }},
+          date: "{{ r.timestamp.strftime('%Y-%m-%d %H:%M') if r.timestamp else 'N/A' }}",
+          image_url: "{{ url_for('static', filename='uploads/' + r.image_filename) if r.image_filename else '/static/img/placeholder.jpg' }}"
+        },
+        {% endfor %}
+      ],
+
+      get totalPages() { return Math.ceil(this.records.length / this.perPage); },
+      get paginatedRecords() {
+        const sorted = [...this.records].sort((a,b) => 
+          this.sortDir === 'asc' ? a.confidence - b.confidence : b.confidence - a.confidence
+        );
+        return sorted.slice((this.page - 1) * this.perPage, this.page * this.perPage);
+      },
+      toggleSort() { this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc'; },
+      exportCSV() {
+        let csv = "ID,Prediction,Confidence,Date\n";
+        this.records.forEach(r => csv += `${r.id},${r.prediction},${r.confidence},${r.date}\n`);
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'greenvision_logs.csv'; a.click();
+      }
+    }
+  }
 </script>
 
 <style>
