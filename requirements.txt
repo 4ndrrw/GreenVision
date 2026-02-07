@@ -4,3 +4,4 @@ flask-login
 werkzeug
 pytest
 pytest-cov
+requests
