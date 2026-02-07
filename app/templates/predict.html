@@ -249,11 +249,13 @@
       // Listening for the 'refresh-history' event to reload data
       init() {
         window.addEventListener('refresh-history', () => {
-          // In a real app, you would fetch() new records here.
-          // For now, we trigger a page reload to show the new DB entry.
-          window.location.reload(); 
+          // We remove the reload so the prediction result stays visible.
+          // The new prediction will appear in the table after the next manual refresh,
+          // or you can implement a silent background fetch here later.
+          console.log("Prediction successful. History update pending.");
         });
       },
+
       records: [
         {% for r in records %}
         {
