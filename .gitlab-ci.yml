@@ -15,16 +15,12 @@ run_unit_tests:
   
   # The actual execution logic
   script:
-    # 1. Run pytest in verbose mode (-v)
-    # 2. Generate a coverage report for the 'app' package (--cov=app)
-    # 3. Target the 'tests/' folder at the project root
-    - python -m pytest -v --cov=app tests/
+    - python -m pytest -v --cov=app --junitxml=report.xml tests/
     
   # Regex to extract the total coverage percentage from the terminal output
-  # This allows GitLab to display the "60-70%" metric on your project dashboard
   coverage: '/TOTAL.*\s+(\d+[\d\.]*%)/'
 
-  # Optional: Keep the test results as an artifact for 1 week
+  # Keep the test results as an artifact for 1 week
   artifacts:
     when: always
     reports:
