@@ -1,4 +1,4 @@
-import os
+import time
 import requests
 import numpy as np
 from PIL import Image
@@ -29,58 +29,60 @@ RENDER_URL = f"{BASE_URL}/v1/models/{MODEL_NAME}:predict"
 def predict():
     try:
         file = request.files.get('image')
+        model_choice = request.form.get('model_choice', 'Engine S')
+
         if not file:
             logger.error("Prediction failed: No image in request")
             return jsonify({"status": "error", "message": "No image uploaded"}), 400
 
-        # Determine target size based on model name
-        target_size = 23 if "vegetable_23" in MODEL_NAME else 101
-        logger.info(f"Processing file: {file.filename} for model: {MODEL_NAME} (Size: {target_size})")
+        # Map Engine → Actual Model Name
+        if model_choice == "Engine X":
+            model_name = "vegetable_101"
+        else:
+            model_name = "vegetable_23"
 
-        # 3. Dynamic Preprocessing (Matching Example Script)
+        render_url = f"{BASE_URL}/v1/models/{model_name}:predict"
+        target_size = 101 if model_name == "vegetable_101" else 23
+
+        logger.info(f"Using model: {model_name} (Engine: {model_choice})")
+
+        # Preprocess Image (same for both engines)
         raw_data = file.read()
-        img = Image.open(io.BytesIO(raw_data)).convert("L")
+        img = Image.open(io.BytesIO(raw_data)).convert("L")  # grayscale
         img_resized = img.resize((target_size, target_size))
+        img_array = np.array(img_resized).reshape(
+            (1, target_size, target_size, 1)
+        ).astype("float32")
 
-        # CONVERT TO ARRAY: Note - Division by 255.0 is removed to match example
-        # Reshape into (1, H, W, 1) and convert to float32
-        img_array = np.array(img_resized).reshape((1, target_size, target_size, 1)).astype("float32")
-        
-        # --- DEBUG: Value Verification ---
-        logger.info(f"Pixel Range: min={np.min(img_array)}, max={np.max(img_array)}")
-
-        # 4. Prepare JSON Payload
         payload = {"instances": img_array.tolist()}
 
-        # 5. Request Prediction from Cloud Service
-        logger.info(f"Sending request to: {RENDER_URL}")
-        response = requests.post(RENDER_URL, json=payload, timeout=20)
-        
+        # Send request to model server
+        start_time = time.time()
+        response = requests.post(render_url, json=payload, timeout=20)
+        latency_ms = int((time.time() - start_time) * 1000)
+
         if response.status_code != 200:
             logger.error(f"Render Error {response.status_code}: {response.text}")
             return jsonify({"status": "error", "message": "Model server error"}), 500
 
-        response_data = response.json()
-        predictions = response_data["predictions"][0]
-        
-        # --- DEBUG: Probability Breakdown ---
-        logger.info("--- Prediction Distribution ---")
-        for i, prob in enumerate(predictions):
-            if prob > 0.001: # Only log significant probabilities
-                logger.info(f"{CLASSES[i]}: {prob*100:.2f}%")
-        
-        class_idx = np.argmax(predictions)
+        predictions = response.json()["predictions"][0]
+
+        # Final prediction
+        class_idx = int(np.argmax(predictions))
         result_label = CLASSES[class_idx]
         confidence = float(predictions[class_idx])
 
-        logger.info(f"FINAL PREDICTION: {result_label} ({confidence*100:.1f}%)")
-        
+        logger.info(f"FINAL: {result_label} ({confidence*100:.2f}%)")
+
+        # Return response
         return jsonify({
             "status": "success",
             "label": result_label,
-            "confidence": confidence
+            "confidence": confidence,
+            "model_used": model_choice,
+            "latency": latency_ms
         })
 
     except Exception as e:
-        logger.exception("An unexpected error occurred during prediction")
+        logger.exception("Prediction failure")
         return jsonify({"status": "error", "message": str(e)}), 500

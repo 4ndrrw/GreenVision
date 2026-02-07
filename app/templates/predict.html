@@ -28,11 +28,27 @@
 
       <div class="space-y-10">
         <div class="space-y-4">
-          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-600">Analyze</p>
-          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">Image Classifier</h1>
+          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-600">Deep Learning Inference</p>
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">GreenVision AI</h1>
           <p class="text-lg text-gray-600 max-w-xl leading-relaxed">
-            Upload a clear photo of your vegetable to receive an instant deep-learning classification.
+            Upload a clear photo of your produce to receive an instant classification using Dockerized models.
           </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Select Engine</p>
+          <div class="p-1.5 bg-gray-100/80 rounded-2xl inline-flex gap-1 border border-gray-200">
+            <button @click="selectedModel = 'Engine S'" 
+                    :class="selectedModel === 'Engine S' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
+                    class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+              Engine S (Fast)
+            </button>
+            <button @click="selectedModel = 'Engine X'" 
+                    :class="selectedModel === 'Engine X' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
+                    class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+              Engine X (Precise)
+            </button>
+          </div>
         </div>
 
         <input type="file" x-ref="fileInput" class="hidden" accept="image/*" @change="handleFileUpload">
@@ -56,7 +72,7 @@
         <div class="flex justify-between items-center pt-6">
           <div class="flex items-center gap-3">
              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-             <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Model: GreenVision v2.4</span>
+             <span class="text-xs font-bold uppercase tracking-widest text-emerald-700" x-text="'Active: ' + selectedModel"></span>
           </div>
           <button @click="resetSession" class="text-sm font-semibold text-gray-400 hover:text-emerald-600 transition">Reset Session</button>
         </div>
@@ -69,7 +85,7 @@
             <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center">
               <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             </div>
-            <p class="text-xl font-bold text-gray-900">Awaiting analysis...</p>
+            <p class="text-xl font-bold text-gray-900">Upload an Image to Start</p>
           </div>
         </template>
 
@@ -80,14 +96,14 @@
                 <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
              </div>
           </div>
-          <p class="text-emerald-700 font-bold uppercase tracking-widest animate-pulse">Extracting Feature Maps...</p>
+          <p class="text-emerald-700 font-bold uppercase tracking-widest animate-pulse" x-text="statusMessage"></p>
         </div>
 
         <div x-show="result" x-transition class="space-y-8">
           <div class="flex items-center gap-6">
             <img :src="imagePreview" class="w-32 h-32 rounded-2xl object-cover border-4 border-emerald-50 shadow-lg">
             <div>
-              <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600">Model Confirmed</p>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600" x-text="'Engine: ' + result.model_used"></p>
               <h2 class="text-4xl font-black text-gray-900 leading-none" x-text="result.label"></h2>
             </div>
           </div>
@@ -99,19 +115,21 @@
             </div>
             <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
               <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">Latency</p>
-              <p class="text-2xl font-black text-gray-900">174ms</p>
+              <p class="text-2xl font-black text-gray-900" x-text="result.latency + 'ms'"></p>
             </div>
           </div>
 
           <div class="p-6 bg-white border border-emerald-50 rounded-2xl shadow-inner">
-            <p class="text-sm font-bold text-gray-800 mb-2">Key Visual Features</p>
+            <p class="text-sm font-bold text-gray-800 mb-2">Metadata Audit</p>
             <ul class="space-y-2">
-              <template x-for="feature in ['Texture Consistency: High', 'Color Histogram: Match', 'Neural Weights: Verified']">
-                <li class="flex items-center gap-2 text-xs text-gray-500">
-                  <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
-                  <span x-text="feature"></span>
-                </li>
-              </template>
+              <li class="flex items-center gap-2 text-xs text-gray-500">
+                <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
+                <span>Container State: Healthy</span>
+              </li>
+              <li class="flex items-center gap-2 text-xs text-gray-500">
+                <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
+                <span>Server-Side Prediction Logged</span>
+              </li>
             </ul>
           </div>
         </div>
@@ -123,14 +141,27 @@
 
 <section class="max-w-[90rem] mx-auto mt-36 mb-52 px-6 space-y-10" x-data="historyTable()">
   {% if session.get("user_id") %}
-    <div class="flex items-center justify-between border-b border-gray-100 pb-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-100 pb-8">
       <div>
         <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">// Database</p>
         <h2 class="text-3xl font-bold text-gray-900 mt-1">Classification History</h2>
       </div>
-      <div class="flex gap-4">
+
+      <div class="flex flex-wrap gap-4">
+        <div class="relative">
+          <input type="text" x-model="searchQuery" placeholder="Search vegetables..." 
+                 class="px-5 py-3 pl-11 rounded-full border border-gray-200 focus:ring-2 focus:ring-emerald-500 outline-none text-sm w-64 transition-all">
+          <svg class="w-4 h-4 absolute left-4 top-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        
+        <select x-model="filterModel" class="px-5 py-3 rounded-full border border-gray-200 text-sm outline-none bg-white cursor-pointer hover:border-emerald-300 transition">
+          <option value="all">All Model Engines</option>
+          <option value="Engine S">Engine S</option>
+          <option value="Engine X">Engine X</option>
+        </select>
+
         <button @click="exportCSV" class="px-6 py-3 rounded-full border border-gray-200 font-bold text-gray-700 hover:bg-gray-50 transition">Download Logs</button>
-        <a href="/clear_history" class="px-6 py-3 rounded-full bg-emerald-900 text-white font-bold hover:bg-black transition shadow-lg">Wipe Database</a>
+        <a href="/clear_history" class="px-6 py-3 rounded-full bg-red-50 text-red-600 border border-red-100 font-bold hover:bg-red-600 hover:text-white transition">Wipe Data</a>
       </div>
     </div>
 
@@ -140,15 +171,16 @@
           <tr>
             <th class="px-8 py-5">Item</th>
             <th class="px-8 py-5">Prediction</th>
+            <th class="px-8 py-5">Engine</th>
             <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" @click="toggleSort('confidence')">
               Confidence <span x-text="sortDir === 'asc' ? '↑' : '↓'"></span>
             </th>
-            <th class="px-8 py-5">Processed Date</th>
+            <th class="px-8 py-5">Date</th>
             <th class="px-8 py-5 text-right">Inference</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-50">
-          <template x-for="record in paginatedRecords" :key="record.id">
+          <template x-for="record in filteredRecords" :key="record.id">
             <tr class="hover:bg-emerald-50/30 transition-colors group">
               <td class="px-8 py-5">
                 <div class="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden border border-gray-100 shadow-sm group-hover:scale-110 transition-transform">
@@ -157,6 +189,9 @@
               </td>
               <td class="px-8 py-5">
                 <span class="text-sm font-bold text-gray-900" x-text="record.prediction"></span>
+              </td>
+              <td class="px-8 py-5">
+                <span class="px-2.5 py-1 bg-gray-100 rounded-md text-[10px] font-black text-gray-500 uppercase" x-text="record.model_used"></span>
               </td>
               <td class="px-8 py-5">
                 <div class="flex items-center gap-2">
@@ -176,12 +211,6 @@
       </table>
     </div>
 
-    <div class="flex justify-center items-center gap-6 pt-10">
-      <button @click="page--" :disabled="page === 1" class="p-3 rounded-full border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
-      <span class="text-xs font-bold uppercase tracking-widest text-gray-400" x-text="`Page ${page} of ${totalPages}`"></span>
-      <button @click="page++" :disabled="page === totalPages" class="p-3 rounded-full border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-
   {% else %}
     <div class="rounded-[2.5rem] border border-emerald-50 bg-emerald-50/30 backdrop-blur p-20 text-center space-y-6 animate-fade-up">
       <p class="text-gray-600 text-lg font-medium">Log in to track your agricultural classification history.</p>
@@ -194,8 +223,10 @@
   function classificationHandler() {
     return {
       isAnalyzing: false,
+      selectedModel: 'Engine S', // Default engine
       imagePreview: null,
       result: null,
+      statusMessage: 'Extracting Feature Maps...',
 
       async handleFileUpload(event) {
         const file = event.target.files[0];
@@ -204,33 +235,48 @@
         this.imagePreview = URL.createObjectURL(file);
         this.isAnalyzing = true;
         this.result = null;
+        this.statusMessage = 'Extracting Feature Maps...';
 
         const formData = new FormData();
         formData.append('image', file);
+        formData.append('model_choice', this.selectedModel); // Send choice to backend
 
+        this.uploadWithRetry(formData);
+      },
+
+      // Logic to wait for server spin-up/cold start
+      async uploadWithRetry(formData, attempts = 0) {
+        const maxAttempts = 5;
         try {
-          // Updated to call your registered blueprint route
           const response = await fetch('/api/predict', {
             method: 'POST',
             body: formData
           });
-          const data = await response.json();
           
+          if (!response.ok && attempts < maxAttempts) {
+             throw new Error('Server starting...');
+          }
+
+          const data = await response.json();
           if (data.status === 'success') {
             setTimeout(() => {
               this.result = data;
               this.isAnalyzing = false;
-              
-              // This triggers the history table below to reload its data
               window.dispatchEvent(new CustomEvent('refresh-history'));
-            }, 1500);
+            }, 800);
           } else {
             alert("Error: " + data.message);
             this.isAnalyzing = false;
           }
         } catch (e) {
-          console.error("Analysis failed", e);
-          this.isAnalyzing = false;
+          if (attempts < maxAttempts) {
+            this.statusMessage = `Waking up server (Attempt ${attempts + 1})...`;
+            setTimeout(() => this.uploadWithRetry(formData, attempts + 1), 3000);
+          } else {
+            console.error("Analysis failed", e);
+            alert("Connection timeout. The server might be down.");
+            this.isAnalyzing = false;
+          }
         }
       },
 
@@ -243,16 +289,14 @@
 
   function historyTable() {
     return {
-      page: 1,
-      perPage: 10,
+      searchQuery: '',
+      filterModel: 'all',
       sortDir: 'desc',
-      // Listening for the 'refresh-history' event to reload data
+      
       init() {
         window.addEventListener('refresh-history', () => {
-          // We remove the reload so the prediction result stays visible.
-          // The new prediction will appear in the table after the next manual refresh,
-          // or you can implement a silent background fetch here later.
-          console.log("Prediction successful. History update pending.");
+          // You can fetch new data here via API if needed
+          console.log("Prediction successful. History update pending manual refresh.");
         });
       },
 
@@ -261,6 +305,7 @@
         {
           id: {{ r.id }},
           prediction: "{{ r.label }}",
+          model_used: "{{ r.model_used if r.model_used else 'Engine S' }}",
           confidence: {{ r.confidence }},
           date: "{{ r.timestamp.strftime('%Y-%m-%d %H:%M') if r.timestamp else 'N/A' }}",
           image_url: "{{ url_for('static', filename='uploads/' + r.image_filename) if r.image_filename else '/static/img/placeholder.jpg' }}"
@@ -268,17 +313,23 @@
         {% endfor %}
       ],
 
-      get totalPages() { return Math.ceil(this.records.length / this.perPage); },
-      get paginatedRecords() {
-        const sorted = [...this.records].sort((a,b) => 
-          this.sortDir === 'asc' ? a.confidence - b.confidence : b.confidence - a.confidence
-        );
-        return sorted.slice((this.page - 1) * this.perPage, this.page * this.perPage);
+      get filteredRecords() {
+        return this.records
+          .filter(r => {
+            const matchesSearch = r.prediction.toLowerCase().includes(this.searchQuery.toLowerCase());
+            const matchesModel = this.filterModel === 'all' || r.model_used === this.filterModel;
+            return matchesSearch && matchesModel;
+          })
+          .sort((a,b) => 
+            this.sortDir === 'asc' ? a.confidence - b.confidence : b.confidence - a.confidence
+          );
       },
+
       toggleSort() { this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc'; },
+
       exportCSV() {
-        let csv = "ID,Prediction,Confidence,Date\n";
-        this.records.forEach(r => csv += `${r.id},${r.prediction},${r.confidence},${r.date}\n`);
+        let csv = "ID,Prediction,Model,Confidence,Date\n";
+        this.records.forEach(r => csv += `${r.id},${r.prediction},${r.model_used},${r.confidence},${r.date}\n`);
         const blob = new Blob([csv], { type: 'text/csv' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
