@@ -175,14 +175,30 @@
         <thead class="bg-gray-50/50 text-[10px] font-bold uppercase tracking-widest text-gray-400 border-b border-gray-100">
           <tr>
             <th class="px-8 py-5">Item</th>
-            <th class="px-8 py-5">Prediction</th>
-            <th class="px-8 py-5">Engine</th>
-            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" @click="toggleSort('confidence')">
-              Confidence <span x-text="sortDir === 'asc' ? '↑' : '↓'"></span>
+
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('prediction')">
+              Prediction <span x-text="sortColumn === 'prediction' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
             </th>
-            <th class="px-8 py-5">Date</th>
+
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('model_used')">
+              Engine <span x-text="sortColumn === 'model_used' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
+            </th>
+
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('confidence')">
+              Confidence <span x-text="sortColumn === 'confidence' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
+            </th>
+
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('date')">
+              Date <span x-text="sortColumn === 'date' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
+            </th>
+
             <th class="px-8 py-5 text-right">Inference</th>
           </tr>
+
         </thead>
         <tbody class="divide-y divide-gray-50">
           <template x-for="record in filteredRecords" :key="record.id">
@@ -305,7 +321,8 @@
     return {
       searchQuery: '',
       filterModel: 'all',
-      sortDir: 'desc',
+      sortColumn: 'date', // default sort column
+      sortDir: 'desc',    // default descending
       records: [
         {% for r in records %}
         {
@@ -320,15 +337,22 @@
       ],
 
       init() {
-        // Listen to live prediction events
         window.addEventListener('prediction-complete', (e) => {
           const newRecord = e.detail;
           this.records.unshift({
-            id: Date.now(), // temporary unique ID
+            id: Date.now(),
             prediction: newRecord.label,
             model_used: newRecord.model_used,
             confidence: newRecord.confidence,
-            date: new Date().toISOString().slice(0,16).replace('T',' '),
+            date: new Date().toLocaleString('en-SG', {
+              timeZone: 'Asia/Singapore',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            }).replace(',', ''),
             image_url: newRecord.image_url
           });
         });
@@ -341,12 +365,36 @@
             const matchesModel = this.filterModel === 'all' || r.model_used === this.filterModel;
             return matchesSearch && matchesModel;
           })
-          .sort((a,b) => 
-            this.sortDir === 'asc' ? a.confidence - b.confidence : b.confidence - a.confidence
-          );
+          .sort((a, b) => {
+            let valA = a[this.sortColumn];
+            let valB = b[this.sortColumn];
+
+            // Convert date strings to Date objects
+            if (this.sortColumn === 'date') {
+              valA = new Date(valA);
+              valB = new Date(valB);
+            }
+
+            // Convert confidence to number (in case)
+            if (this.sortColumn === 'confidence') {
+              valA = Number(valA);
+              valB = Number(valB);
+            }
+
+            if (valA < valB) return this.sortDir === 'asc' ? -1 : 1;
+            if (valA > valB) return this.sortDir === 'asc' ? 1 : -1;
+            return 0;
+          });
       },
 
-      toggleSort() { this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc'; },
+      toggleSort(column) {
+        if (this.sortColumn === column) {
+          this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          this.sortColumn = column;
+          this.sortDir = 'asc'; // default when switching column
+        }
+      },
 
       exportCSV() {
         let csv = "ID,Prediction,Model,Confidence,Date\n";
