@@ -3,7 +3,6 @@ from flask import Flask
 from app.utils.database import db
 from app.routes.main_routes import main_bp
 from app.routes.auth_routes import auth_bp
-# 1. Import your new API route blueprint
 from app.routes.api_routes import api_bp 
 
 def create_app(test_config=None):
@@ -46,6 +45,7 @@ def create_app(test_config=None):
         # 4. Import all models before create_all()
         # Ensure you include your new Prediction/History model here!
         from app.models.user import User
+        from app.models.prediction import Prediction
         # from app.models.prediction import Prediction  # Example name
         db.create_all()
 

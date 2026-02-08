@@ -7,7 +7,7 @@ class User(db.Model, UserMixin):
     Represents a user in the GreenVision system.
     Handles data persistence and credential verification.
     """
-    __tablename__ = 'users'
+    __tablename__ = 'user'
 
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(150), unique=True, nullable=False)

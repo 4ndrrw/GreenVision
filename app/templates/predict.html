@@ -292,14 +292,6 @@
       searchQuery: '',
       filterModel: 'all',
       sortDir: 'desc',
-      
-      init() {
-        window.addEventListener('refresh-history', () => {
-          // You can fetch new data here via API if needed
-          console.log("Prediction successful. History update pending manual refresh.");
-        });
-      },
-
       records: [
         {% for r in records %}
         {
@@ -312,6 +304,23 @@
         },
         {% endfor %}
       ],
+
+      init() {
+        window.addEventListener('refresh-history', () => {
+          // Instead of hacking into the other component's data,
+          // we can find the element and use Alpine's proxy
+          const handlerEl = document.querySelector('[x-data^="classificationHandler"]');
+          if (handlerEl && handlerEl.__x) { // Fallback check
+              const handler = handlerEl.__x.$data;
+              // ... (rest of your logic)
+          } else {
+              // For Alpine v3, you can use a custom event with detail
+              // Or simply trigger a window reload if dynamic state is complex
+              console.log("Prediction successful. Refreshing page to update history.");
+              window.location.reload(); 
+          }
+        });
+      },
 
       get filteredRecords() {
         return this.records
