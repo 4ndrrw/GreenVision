@@ -38,16 +38,21 @@
         <div class="space-y-3">
           <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Select Engine</p>
           <div class="p-1.5 bg-gray-100/80 rounded-2xl inline-flex gap-1 border border-gray-200">
-            <button @click="selectedModel = 'Engine S'" 
-                    :class="selectedModel === 'Engine S' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
-                    class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
-              Engine S (Fast)
-            </button>
+            
+            <!-- Engine X first -->
             <button @click="selectedModel = 'Engine X'" 
                     :class="selectedModel === 'Engine X' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
                     class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
               Engine X (Precise)
             </button>
+
+            <!-- Engine S second -->
+            <button @click="selectedModel = 'Engine S'" 
+                    :class="selectedModel === 'Engine S' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
+                    class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+              Engine S (Fast)
+            </button>
+
           </div>
         </div>
 
@@ -223,7 +228,7 @@
   function classificationHandler() {
     return {
       isAnalyzing: false,
-      selectedModel: 'Engine S', // Default engine
+      selectedModel: 'Engine X', // Default engine
       imagePreview: null,
       result: null,
       statusMessage: 'Extracting Feature Maps...',
