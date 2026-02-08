@@ -69,7 +69,8 @@ def predict():
             label=result_label,
             confidence=confidence,
             model_used=model_choice,
-            image_filename=filename
+            image_filename=filename,
+            inference_time = latency_ms
         )
         
         db.session.add(new_record)

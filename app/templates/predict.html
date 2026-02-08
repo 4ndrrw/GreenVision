@@ -248,7 +248,8 @@
               </td>
               <td class="px-8 py-5 text-xs text-gray-400 font-medium" x-text="record.date"></td>
               <td class="px-8 py-5 text-right">
-                <span class="px-3 py-1 bg-white border border-gray-100 rounded-full text-[10px] font-black text-gray-900 shadow-sm">174ms</span>
+                <span class="px-3 py-1 bg-white border border-gray-100 rounded-full text-[10px] font-black text-gray-900 shadow-sm"
+                      x-text="record.inference_time + 'ms'"></span>
               </td>
             </tr>
           </template>
@@ -357,7 +358,8 @@
           model_used: "{{ r.model_used if r.model_used else 'Engine S' }}",
           confidence: {{ r.confidence }},
           date: "{{ r.timestamp.strftime('%Y-%m-%d %H:%M') if r.timestamp else 'N/A' }}",
-          image_url: "{{ url_for('static', filename='uploads/' + r.image_filename) if r.image_filename else '/static/img/placeholder.jpg' }}"
+          image_url: "{{ url_for('static', filename='uploads/' + r.image_filename) if r.image_filename else '/static/img/placeholder.jpg' }}",
+          inference_time: {{ r.inference_time if r.inference_time else 0 }}
         },
         {% endfor %}
       ],
@@ -379,7 +381,8 @@
               minute: '2-digit',
               hour12: false
             }).replace(',', ''),
-            image_url: newRecord.image_url
+            image_url: newRecord.image_url,
+            inference_time: newRecord.latency // <-- add this
           });
         });
       },
@@ -423,8 +426,8 @@
       },
 
       exportCSV() {
-        let csv = "ID,Prediction,Model,Confidence,Date\n";
-        this.records.forEach(r => csv += `${r.id},${r.prediction},${r.model_used},${r.confidence},${r.date}\n`);
+        let csv = "ID,Prediction,Model,Confidence,Date,Inference Time\n";
+        this.records.forEach(r => csv += `${r.id},${r.prediction},${r.model_used},${r.confidence},${r.date},${r.inference_time}\n`);
         const blob = new Blob([csv], { type: 'text/csv' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

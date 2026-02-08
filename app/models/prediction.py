@@ -13,6 +13,7 @@ class Prediction(db.Model):
     model_used = db.Column(db.String(50), nullable=False)
     image_filename = db.Column(db.String(255), nullable=False)
     timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    inference_time = db.Column(db.Integer, nullable=True)
 
     # Relationship to easily access user data if needed
     user = db.relationship('User', backref=db.backref('predictions', lazy=True))
