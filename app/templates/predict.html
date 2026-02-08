@@ -252,9 +252,9 @@
             method: 'POST',
             body: formData
           });
-          
+
           if (!response.ok && attempts < maxAttempts) {
-             throw new Error('Server starting...');
+            throw new Error('Server starting...');
           }
 
           const data = await response.json();
@@ -262,12 +262,21 @@
             setTimeout(() => {
               this.result = data;
               this.isAnalyzing = false;
-              window.dispatchEvent(new CustomEvent('refresh-history'));
+
+              // Dispatch event with the new result and preview image
+              const event = new CustomEvent('prediction-complete', { 
+                detail: { 
+                  ...data, 
+                  image_url: this.imagePreview 
+                } 
+              });
+              window.dispatchEvent(event);
             }, 800);
           } else {
             alert("Error: " + data.message);
             this.isAnalyzing = false;
           }
+
         } catch (e) {
           if (attempts < maxAttempts) {
             this.statusMessage = `Waking up server (Attempt ${attempts + 1})...`;
@@ -306,19 +315,17 @@
       ],
 
       init() {
-        window.addEventListener('refresh-history', () => {
-          // Instead of hacking into the other component's data,
-          // we can find the element and use Alpine's proxy
-          const handlerEl = document.querySelector('[x-data^="classificationHandler"]');
-          if (handlerEl && handlerEl.__x) { // Fallback check
-              const handler = handlerEl.__x.$data;
-              // ... (rest of your logic)
-          } else {
-              // For Alpine v3, you can use a custom event with detail
-              // Or simply trigger a window reload if dynamic state is complex
-              console.log("Prediction successful. Refreshing page to update history.");
-              window.location.reload(); 
-          }
+        // Listen to live prediction events
+        window.addEventListener('prediction-complete', (e) => {
+          const newRecord = e.detail;
+          this.records.unshift({
+            id: Date.now(), // temporary unique ID
+            prediction: newRecord.label,
+            model_used: newRecord.model_used,
+            confidence: newRecord.confidence,
+            date: new Date().toISOString().slice(0,16).replace('T',' '),
+            image_url: newRecord.image_url
+          });
         });
       },
 

@@ -13,6 +13,7 @@ pip-delete-this-directory.txt
 # --- Database (SQLite) ---
 # We ignore the local database to ensure the GitLab server starts with a clean slate
 instance/
+uploads/
 *.db
 
 # --- Testing and Coverage ---
