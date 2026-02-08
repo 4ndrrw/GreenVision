@@ -145,6 +145,27 @@
 </section>
 
 <section class="max-w-[90rem] mx-auto mt-36 mb-52 px-6 space-y-10" x-data="historyTable()">
+  <!-- Image Modal for Zoom -->
+    <div x-show="zoomImage"
+      x-transition
+      @keydown.escape.window="zoomImage = null"
+      @click.outside="zoomImage = null"
+      class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+    
+    <div class="relative cursor-auto">
+      <!-- Close Button -->
+      <button @click="zoomImage = null" 
+              class="absolute top-2 right-2 text-white bg-black/50 hover:bg-black/70 rounded-full w-8 h-8 flex items-center justify-center z-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <img :src="zoomImage" class="max-h-[80vh] max-w-[80vw] rounded-xl shadow-2xl"/>
+    </div>
+  </div>
+
+  <! -- History Table -->
   {% if session.get("user_id") %}
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-100 pb-8">
       <div>
@@ -205,7 +226,10 @@
             <tr class="hover:bg-emerald-50/30 transition-colors group">
               <td class="px-8 py-5">
                 <div class="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden border border-gray-100 shadow-sm group-hover:scale-110 transition-transform">
-                   <img :src="record.image_url" class="w-full h-full object-cover" onerror="this.src='/static/img/placeholder.jpg'">
+                   <img :src="record.image_url" 
+                      class="w-full h-full object-cover cursor-pointer" 
+                      @click="viewImage(record.image_url)" 
+                      onerror="this.src='/static/img/placeholder.jpg'">
                 </div>
               </td>
               <td class="px-8 py-5">
@@ -321,8 +345,10 @@
     return {
       searchQuery: '',
       filterModel: 'all',
-      sortColumn: 'date', // default sort column
-      sortDir: 'desc',    // default descending
+      sortColumn: 'date',
+      sortDir: 'desc',
+      zoomImage: null, // <-- Add this
+
       records: [
         {% for r in records %}
         {
@@ -403,6 +429,10 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url; a.download = 'greenvision_logs.csv'; a.click();
+      },
+
+      viewImage(imageUrl) {
+        this.zoomImage = imageUrl;
       }
     }
   }
