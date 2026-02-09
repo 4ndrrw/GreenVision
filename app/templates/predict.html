@@ -1,505 +1,505 @@
-  {% extends "layout.html" %}
-  {% block content %}
+{% extends "layout.html" %}
+{% block content %}
 
-  <div class="fixed inset-0 pointer-events-none select-none -z-20" id="shape-parallax">
-    <svg class="absolute left-[-80px] top-[260px] w-[650px] opacity-[0.18] animate-drift-slow"
-        viewBox="0 0 500 500" fill="none" stroke="rgba(16,185,129,0.35)" stroke-width="1.4">
-      <circle cx="250" cy="250" r="240" /><circle cx="250" cy="250" r="190" /><circle cx="250" cy="250" r="140" />
-      <circle cx="250" cy="250" r="90" /><circle cx="250" cy="250" r="40" />
-      <line x1="250" y1="10" x2="250" y2="490" /><line x1="10" y1="250" x2="490" y2="250" />
-    </svg>
+<div class="fixed inset-0 pointer-events-none select-none -z-20" id="shape-parallax">
+  <svg class="absolute left-[-80px] top-[260px] w-[650px] opacity-[0.18] animate-drift-slow"
+      viewBox="0 0 500 500" fill="none" stroke="rgba(16,185,129,0.35)" stroke-width="1.4">
+    <circle cx="250" cy="250" r="240" /><circle cx="250" cy="250" r="190" /><circle cx="250" cy="250" r="140" />
+    <circle cx="250" cy="250" r="90" /><circle cx="250" cy="250" r="40" />
+    <line x1="250" y1="10" x2="250" y2="490" /><line x1="10" y1="250" x2="490" y2="250" />
+  </svg>
 
-    <svg class="absolute right-[-180px] top-[180px] w-[650px] opacity-[0.15] animate-drift-alt"
-        viewBox="0 0 300 450" fill="none" stroke="rgba(16,185,129,0.30)" stroke-width="2">
-      <rect x="20" y="20" width="260" height="410" rx="16"/>
-      <line x1="20" y1="90"  x2="280" y2="90" /><line x1="20" y1="230" x2="280" y2="230" />
-    </svg>
-  </div>
+  <svg class="absolute right-[-180px] top-[180px] w-[650px] opacity-[0.15] animate-drift-alt"
+      viewBox="0 0 300 450" fill="none" stroke="rgba(16,185,129,0.30)" stroke-width="2">
+    <rect x="20" y="20" width="260" height="410" rx="16"/>
+    <line x1="20" y1="90"  x2="280" y2="90" /><line x1="20" y1="230" x2="280" y2="230" />
+  </svg>
+</div>
 
-  <div class="fixed inset-0 -z-20 w-full h-full pointer-events-none overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.98)_0%,rgba(240,253,244,0.9)_40%,rgba(255,255,255,1)_100%)]"></div>
-    <div class="absolute inset-0 opacity-[0.045] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-soft-light"></div>
-  </div>
+<div class="fixed inset-0 -z-20 w-full h-full pointer-events-none overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.98)_0%,rgba(240,253,244,0.9)_40%,rgba(255,255,255,1)_100%)]"></div>
+  <div class="absolute inset-0 opacity-[0.045] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-soft-light"></div>
+</div>
 
-  <!-- Prediction Section -->
-  <section class="relative max-w-[90rem] mx-auto mt-6 px-6" x-data="classificationHandler()">
-    <div class="relative rounded-[32px] bg-white/70 backdrop-blur-xl border border-emerald-100/60 shadow-[0_40px_120px_-50px_rgba(6,78,59,0.3)] animate-fade-up">
+<!-- Prediction Section -->
+<section class="relative max-w-[90rem] mx-auto mt-6 px-6" x-data="classificationHandler()">
+  <div class="relative rounded-[32px] bg-white/70 backdrop-blur-xl border border-emerald-100/60 shadow-[0_40px_120px_-50px_rgba(6,78,59,0.3)] animate-fade-up">
 
-      <div class="relative grid md:grid-cols-2 gap-20 px-12 py-20">
+    <div class="relative grid md:grid-cols-2 gap-20 px-12 py-20">
 
-        <div class="space-y-10">
-          <div class="space-y-4">
-            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-600">Deep Learning Inference</p>
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">GreenVision AI</h1>
-            <p class="text-lg text-gray-600 max-w-xl leading-relaxed">
-              Upload a clear photo of your produce to receive an instant classification using Dockerized models.
-            </p>
+      <div class="space-y-10">
+        <div class="space-y-4">
+          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-600">Deep Learning Inference</p>
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">GreenVision AI</h1>
+          <p class="text-lg text-gray-600 max-w-xl leading-relaxed">
+            Upload a clear photo of your produce to receive an instant classification using Dockerized models.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Select Engine</p>
+          <div class="p-1.5 bg-gray-100/80 rounded-2xl inline-flex gap-1 border border-gray-200">
+            
+            <!-- Engine X first -->
+            <button @click="selectedModel = 'Engine X'" 
+                    :class="selectedModel === 'Engine X' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
+                    class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+              Engine X (Precise)
+            </button>
+
+            <!-- Engine S second -->
+            <button @click="selectedModel = 'Engine S'" 
+                    :class="selectedModel === 'Engine S' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
+                    class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+              Engine S (Fast)
+            </button>
+
           </div>
+        </div>
 
-          <div class="space-y-3">
-            <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Select Engine</p>
-            <div class="p-1.5 bg-gray-100/80 rounded-2xl inline-flex gap-1 border border-gray-200">
-              
-              <!-- Engine X first -->
-              <button @click="selectedModel = 'Engine X'" 
-                      :class="selectedModel === 'Engine X' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
-                      class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
-                Engine X (Precise)
-              </button>
+        <input type="file" x-ref="fileInput" class="hidden" accept="image/*" @change="handleFileUpload">
 
-              <!-- Engine S second -->
-              <button @click="selectedModel = 'Engine S'" 
-                      :class="selectedModel === 'Engine S' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-500 hover:text-emerald-600'"
-                      class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
-                Engine S (Fast)
-              </button>
+        <div 
+          @click="$refs.fileInput.click()"
+          class="group border-2 border-dashed border-emerald-200 rounded-[2rem] p-16 text-center cursor-pointer transition-all duration-300 hover:bg-emerald-50/50 hover:border-emerald-400 flex flex-col items-center justify-center space-y-4"
+          :class="isAnalyzing ? 'opacity-50 pointer-events-none' : ''"
+        >
+          <div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 12V4m0 0L8 8m4-4l4 4"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xl font-bold text-gray-900">Upload produce photo</p>
+            <p class="text-sm text-gray-500 mt-1">Supports JPEG, PNG, or WebP</p>
+          </div>
+        </div>
 
+        <div class="flex justify-between items-center pt-6">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700" x-text="'Active: ' + selectedModel"></span>
+          </div>
+          <button @click="resetSession" class="text-sm font-semibold text-gray-400 hover:text-emerald-600 transition">Reset Session</button>
+        </div>
+      </div>
+
+      <div class="relative bg-white rounded-3xl border border-emerald-50 shadow-xl p-10 flex flex-col justify-center min-h-[450px] overflow-hidden">
+        
+        <template x-if="!imagePreview && !isAnalyzing">
+          <div class="text-center space-y-4 opacity-40">
+            <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center">
+              <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <p class="text-xl font-bold text-gray-900">Upload an Image to Start</p>
+          </div>
+        </template>
+
+        <div x-show="isAnalyzing" class="text-center space-y-6">
+          <div class="relative w-48 h-48 mx-auto rounded-2xl overflow-hidden border-4 border-emerald-100">
+            <img :src="imagePreview" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-emerald-600/20 animate-pulse flex items-center justify-center">
+                <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
             </div>
           </div>
+          <p class="text-emerald-700 font-bold uppercase tracking-widest animate-pulse" x-text="statusMessage"></p>
+        </div>
 
-          <input type="file" x-ref="fileInput" class="hidden" accept="image/*" @change="handleFileUpload">
-
-          <div 
-            @click="$refs.fileInput.click()"
-            class="group border-2 border-dashed border-emerald-200 rounded-[2rem] p-16 text-center cursor-pointer transition-all duration-300 hover:bg-emerald-50/50 hover:border-emerald-400 flex flex-col items-center justify-center space-y-4"
-            :class="isAnalyzing ? 'opacity-50 pointer-events-none' : ''"
-          >
-            <div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 12V4m0 0L8 8m4-4l4 4"/>
-              </svg>
-            </div>
+        <div x-show="result" x-transition class="space-y-8">
+          <div class="flex items-center gap-6">
+            <img :src="imagePreview" class="w-32 h-32 rounded-2xl object-cover border-4 border-emerald-50 shadow-lg">
             <div>
-              <p class="text-xl font-bold text-gray-900">Upload produce photo</p>
-              <p class="text-sm text-gray-500 mt-1">Supports JPEG, PNG, or WebP</p>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600" x-text="'Engine: ' + result.model_used"></p>
+              <h2 class="text-4xl font-black text-gray-900 leading-none" x-text="result.label"></h2>
             </div>
           </div>
 
-          <div class="flex justify-between items-center pt-6">
-            <div class="flex items-center gap-3">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-xs font-bold uppercase tracking-widest text-emerald-700" x-text="'Active: ' + selectedModel"></span>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-100">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-1">Confidence</p>
+              <p class="text-2xl font-black text-emerald-900" x-text="(result.confidence * 100).toFixed(1) + '%'"></p>
             </div>
-            <button @click="resetSession" class="text-sm font-semibold text-gray-400 hover:text-emerald-600 transition">Reset Session</button>
+            <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">Latency</p>
+              <p class="text-2xl font-black text-gray-900" x-text="result.latency + 'ms'"></p>
+            </div>
+          </div>
+
+          <div class="p-6 bg-white border border-emerald-50 rounded-2xl shadow-inner">
+            <p class="text-sm font-bold text-gray-800 mb-2">Metadata Audit</p>
+            <ul class="space-y-2">
+              <li class="flex items-center gap-2 text-xs text-gray-500">
+                <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
+                <span>Container State: Healthy</span>
+              </li>
+              <li class="flex items-center gap-2 text-xs text-gray-500">
+                <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
+                <span>Server-Side Prediction Logged</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div class="relative bg-white rounded-3xl border border-emerald-50 shadow-xl p-10 flex flex-col justify-center min-h-[450px] overflow-hidden">
-          
-          <template x-if="!imagePreview && !isAnalyzing">
-            <div class="text-center space-y-4 opacity-40">
-              <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center">
-                <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-              </div>
-              <p class="text-xl font-bold text-gray-900">Upload an Image to Start</p>
-            </div>
-          </template>
-
-          <div x-show="isAnalyzing" class="text-center space-y-6">
-            <div class="relative w-48 h-48 mx-auto rounded-2xl overflow-hidden border-4 border-emerald-100">
-              <img :src="imagePreview" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-emerald-600/20 animate-pulse flex items-center justify-center">
-                  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
-              </div>
-            </div>
-            <p class="text-emerald-700 font-bold uppercase tracking-widest animate-pulse" x-text="statusMessage"></p>
-          </div>
-
-          <div x-show="result" x-transition class="space-y-8">
-            <div class="flex items-center gap-6">
-              <img :src="imagePreview" class="w-32 h-32 rounded-2xl object-cover border-4 border-emerald-50 shadow-lg">
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600" x-text="'Engine: ' + result.model_used"></p>
-                <h2 class="text-4xl font-black text-gray-900 leading-none" x-text="result.label"></h2>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4">
-              <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-100">
-                <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-1">Confidence</p>
-                <p class="text-2xl font-black text-emerald-900" x-text="(result.confidence * 100).toFixed(1) + '%'"></p>
-              </div>
-              <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
-                <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">Latency</p>
-                <p class="text-2xl font-black text-gray-900" x-text="result.latency + 'ms'"></p>
-              </div>
-            </div>
-
-            <div class="p-6 bg-white border border-emerald-50 rounded-2xl shadow-inner">
-              <p class="text-sm font-bold text-gray-800 mb-2">Metadata Audit</p>
-              <ul class="space-y-2">
-                <li class="flex items-center gap-2 text-xs text-gray-500">
-                  <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
-                  <span>Container State: Healthy</span>
-                </li>
-                <li class="flex items-center gap-2 text-xs text-gray-500">
-                  <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
-                  <span>Server-Side Prediction Logged</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- History Section -->
-  <section class="max-w-[90rem] mx-auto mt-36 mb-52 px-6 space-y-10" x-data="historyTable()">
-    <!-- Image Modal for Zoom -->
-      <div x-show="zoomImage"
-        x-cloak
-        x-transition
-        @keydown.escape.window="zoomImage = null"
-        @click.outside="zoomImage = null"
-        class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-      
-      <div class="relative cursor-auto">
-        <!-- Close Button -->
-        <button @click="zoomImage = null" 
-                class="absolute top-2 right-2 text-white bg-black/50 hover:bg-black/70 rounded-full w-8 h-8 flex items-center justify-center z-50">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+<!-- History Section -->
+<section class="max-w-[90rem] mx-auto mt-36 mb-52 px-6 space-y-10" x-data="historyTable()">
+  <!-- Image Modal for Zoom -->
+    <div x-show="zoomImage"
+      x-cloak
+      x-transition
+      @keydown.escape.window="zoomImage = null"
+      @click.outside="zoomImage = null"
+      class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+    
+    <div class="relative cursor-auto">
+      <!-- Close Button -->
+      <button @click="zoomImage = null" 
+              class="absolute top-2 right-2 text-white bg-black/50 hover:bg-black/70 rounded-full w-8 h-8 flex items-center justify-center z-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <img :src="zoomImage" class="max-h-[80vh] max-w-[80vw] rounded-xl shadow-2xl"/>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div x-show="showConfirm" 
+      x-cloak
+      x-transition
+      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-6">
+      <p class="text-gray-800 text-lg font-semibold" x-text="confirmMessage"></p>
+
+      <div class="flex justify-end gap-4">
+        <button @click="showConfirm = false" 
+                class="px-5 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition">
+          Cancel
         </button>
+        <button @click="if(confirmAction){ confirmAction(); showConfirm=false; }" 
+                class="px-5 py-2 rounded-full bg-red-600 text-white font-bold hover:bg-red-700 transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
 
-        <img :src="zoomImage" class="max-h-[80vh] max-w-[80vw] rounded-xl shadow-2xl"/>
+
+  <!-- History Table -->
+  {% if session.get("user_id") %}
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-100 pb-8">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">// Database</p>
+        <h2 class="text-3xl font-bold text-gray-900 mt-1">Classification History</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <div class="relative">
+          <input type="text" x-model="searchQuery" placeholder="Search vegetables..." 
+                class="px-5 py-3 pl-11 rounded-full border border-gray-200 focus:ring-2 focus:ring-emerald-500 outline-none text-sm w-64 transition-all">
+          <svg class="w-4 h-4 absolute left-4 top-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        
+        <select x-model="filterModel" class="px-5 py-3 rounded-full border border-gray-200 text-sm outline-none bg-white cursor-pointer hover:border-emerald-300 transition">
+          <option value="all">All Model Engines</option>
+          <option value="Engine S">Engine S</option>
+          <option value="Engine X">Engine X</option>
+        </select>
+
+        <button @click="exportCSV" class="px-6 py-3 rounded-full border border-gray-200 font-bold text-gray-700 hover:bg-gray-50 transition">Download Logs</button>
+        <button @click="clearHistory()" 
+                class="px-6 py-3 rounded-full bg-red-50 text-red-600 border border-red-100 font-bold hover:bg-red-600 hover:text-white transition">
+          Wipe Data
+        </button>
       </div>
     </div>
 
-    <!-- Confirmation Modal -->
-    <div x-show="showConfirm" 
-        x-cloak
-        x-transition
-        class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white/50 backdrop-blur rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
+      <table class="w-full text-left">
+        <thead class="bg-gray-50/50 text-[10px] font-bold uppercase tracking-widest text-gray-400 border-b border-gray-100">
+          <tr>
+            <th class="px-8 py-5">Item</th>
 
-      <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-6">
-        <p class="text-gray-800 text-lg font-semibold" x-text="confirmMessage"></p>
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('prediction')">
+              Prediction <span x-text="sortColumn === 'prediction' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
+            </th>
 
-        <div class="flex justify-end gap-4">
-          <button @click="showConfirm = false" 
-                  class="px-5 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition">
-            Cancel
-          </button>
-          <button @click="if(confirmAction){ confirmAction(); showConfirm=false; }" 
-                  class="px-5 py-2 rounded-full bg-red-600 text-white font-bold hover:bg-red-700 transition">
-            Confirm
-          </button>
-        </div>
-      </div>
-    </div>
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('model_used')">
+              Engine <span x-text="sortColumn === 'model_used' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
+            </th>
 
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('confidence')">
+              Confidence <span x-text="sortColumn === 'confidence' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
+            </th>
 
-    <!-- History Table -->
-    {% if session.get("user_id") %}
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-100 pb-8">
-        <div>
-          <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">// Database</p>
-          <h2 class="text-3xl font-bold text-gray-900 mt-1">Classification History</h2>
-        </div>
+            <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
+                @click="toggleSort('date')">
+              Date <span x-text="sortColumn === 'date' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
+            </th>
 
-        <div class="flex flex-wrap gap-4">
-          <div class="relative">
-            <input type="text" x-model="searchQuery" placeholder="Search vegetables..." 
-                  class="px-5 py-3 pl-11 rounded-full border border-gray-200 focus:ring-2 focus:ring-emerald-500 outline-none text-sm w-64 transition-all">
-            <svg class="w-4 h-4 absolute left-4 top-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </div>
-          
-          <select x-model="filterModel" class="px-5 py-3 rounded-full border border-gray-200 text-sm outline-none bg-white cursor-pointer hover:border-emerald-300 transition">
-            <option value="all">All Model Engines</option>
-            <option value="Engine S">Engine S</option>
-            <option value="Engine X">Engine X</option>
-          </select>
+            <th class="px-8 py-5 text-right">Inference</th>
+          </tr>
 
-          <button @click="exportCSV" class="px-6 py-3 rounded-full border border-gray-200 font-bold text-gray-700 hover:bg-gray-50 transition">Download Logs</button>
-          <button @click="clearHistory()" 
-                  class="px-6 py-3 rounded-full bg-red-50 text-red-600 border border-red-100 font-bold hover:bg-red-600 hover:text-white transition">
-            Wipe Data
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white/50 backdrop-blur rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
-        <table class="w-full text-left">
-          <thead class="bg-gray-50/50 text-[10px] font-bold uppercase tracking-widest text-gray-400 border-b border-gray-100">
-            <tr>
-              <th class="px-8 py-5">Item</th>
-
-              <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
-                  @click="toggleSort('prediction')">
-                Prediction <span x-text="sortColumn === 'prediction' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
-              </th>
-
-              <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
-                  @click="toggleSort('model_used')">
-                Engine <span x-text="sortColumn === 'model_used' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
-              </th>
-
-              <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
-                  @click="toggleSort('confidence')">
-                Confidence <span x-text="sortColumn === 'confidence' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
-              </th>
-
-              <th class="px-8 py-5 cursor-pointer hover:text-emerald-600 transition" 
-                  @click="toggleSort('date')">
-                Date <span x-text="sortColumn === 'date' ? (sortDir === 'asc' ? '↑' : '↓') : ''"></span>
-              </th>
-
-              <th class="px-8 py-5 text-right">Inference</th>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          <template x-for="record in filteredRecords" :key="record.id">
+            <tr class="hover:bg-emerald-50/30 transition-colors group">
+              <td class="px-8 py-5">
+                <div class="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden border border-gray-100 shadow-sm group-hover:scale-110 transition-transform">
+                  <img :src="record.image_url" 
+                      class="w-full h-full object-cover cursor-pointer" 
+                      @click="viewImage(record.image_url)" 
+                      onerror="this.src='/static/img/placeholder.jpg'">
+                </div>
+              </td>
+              <td class="px-8 py-5">
+                <span class="text-sm font-bold text-gray-900" x-text="record.prediction"></span>
+              </td>
+              <td class="px-8 py-5">
+                <span class="px-2.5 py-1 bg-gray-100 rounded-md text-[10px] font-black text-gray-500 uppercase" x-text="record.model_used"></span>
+              </td>
+              <td class="px-8 py-5">
+                <div class="flex items-center gap-2">
+                  <div class="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500" :style="`width: ${record.confidence * 100}%`"></div>
+                  </div>
+                  <span class="text-xs font-black text-emerald-700" x-text="(record.confidence * 100).toFixed(1) + '%'"></span>
+                </div>
+              </td>
+              <td class="px-8 py-5 text-xs text-gray-400 font-medium" x-text="record.date"></td>
+              <td class="px-8 py-5 text-right">
+                <span class="px-3 py-1 bg-white border border-gray-100 rounded-full text-[10px] font-black text-gray-900 shadow-sm"
+                      x-text="record.inference_time + 'ms'"></span>
+              </td>
             </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
 
-          </thead>
-          <tbody class="divide-y divide-gray-50">
-            <template x-for="record in filteredRecords" :key="record.id">
-              <tr class="hover:bg-emerald-50/30 transition-colors group">
-                <td class="px-8 py-5">
-                  <div class="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden border border-gray-100 shadow-sm group-hover:scale-110 transition-transform">
-                    <img :src="record.image_url" 
-                        class="w-full h-full object-cover cursor-pointer" 
-                        @click="viewImage(record.image_url)" 
-                        onerror="this.src='/static/img/placeholder.jpg'">
-                  </div>
-                </td>
-                <td class="px-8 py-5">
-                  <span class="text-sm font-bold text-gray-900" x-text="record.prediction"></span>
-                </td>
-                <td class="px-8 py-5">
-                  <span class="px-2.5 py-1 bg-gray-100 rounded-md text-[10px] font-black text-gray-500 uppercase" x-text="record.model_used"></span>
-                </td>
-                <td class="px-8 py-5">
-                  <div class="flex items-center gap-2">
-                    <div class="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-emerald-500" :style="`width: ${record.confidence * 100}%`"></div>
-                    </div>
-                    <span class="text-xs font-black text-emerald-700" x-text="(record.confidence * 100).toFixed(1) + '%'"></span>
-                  </div>
-                </td>
-                <td class="px-8 py-5 text-xs text-gray-400 font-medium" x-text="record.date"></td>
-                <td class="px-8 py-5 text-right">
-                  <span class="px-3 py-1 bg-white border border-gray-100 rounded-full text-[10px] font-black text-gray-900 shadow-sm"
-                        x-text="record.inference_time + 'ms'"></span>
-                </td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
-      </div>
+  {% else %}
+    <div class="rounded-[2.5rem] border border-emerald-50 bg-emerald-50/30 backdrop-blur p-20 text-center space-y-6 animate-fade-up">
+      <p class="text-gray-600 text-lg font-medium">Log in to track your agricultural classification history.</p>
+      <a href="/login" class="inline-block px-10 py-4 rounded-full bg-emerald-900 text-white font-bold hover:bg-black transition shadow-xl">Sign in to GreenVision</a>
+    </div>
+  {% endif %}
+</section>
 
-    {% else %}
-      <div class="rounded-[2.5rem] border border-emerald-50 bg-emerald-50/30 backdrop-blur p-20 text-center space-y-6 animate-fade-up">
-        <p class="text-gray-600 text-lg font-medium">Log in to track your agricultural classification history.</p>
-        <a href="/login" class="inline-block px-10 py-4 rounded-full bg-emerald-900 text-white font-bold hover:bg-black transition shadow-xl">Sign in to GreenVision</a>
-      </div>
-    {% endif %}
-  </section>
+<script>
+  function classificationHandler() {
+    return {
+      isAnalyzing: false,
+      selectedModel: 'Engine X', // Default engine
+      imagePreview: null,
+      result: null,
+      statusMessage: 'Extracting Feature Maps...',
 
-  <script>
-    function classificationHandler() {
-      return {
-        isAnalyzing: false,
-        selectedModel: 'Engine X', // Default engine
-        imagePreview: null,
-        result: null,
-        statusMessage: 'Extracting Feature Maps...',
+      async handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
 
-        async handleFileUpload(event) {
-          const file = event.target.files[0];
-          if (!file) return;
+        this.imagePreview = URL.createObjectURL(file);
+        this.isAnalyzing = true;
+        this.result = null;
+        this.statusMessage = 'Extracting Feature Maps...';
 
-          this.imagePreview = URL.createObjectURL(file);
-          this.isAnalyzing = true;
-          this.result = null;
-          this.statusMessage = 'Extracting Feature Maps...';
+        const formData = new FormData();
+        formData.append('image', file);
+        formData.append('model_choice', this.selectedModel); // Send choice to backend
 
-          const formData = new FormData();
-          formData.append('image', file);
-          formData.append('model_choice', this.selectedModel); // Send choice to backend
+        this.uploadWithRetry(formData);
+      },
 
-          this.uploadWithRetry(formData);
-        },
-
-        // Logic to wait for server spin-up/cold start
-        async uploadWithRetry(formData, attempts = 0) {
-          const maxAttempts = 5;
-          try {
-            const response = await fetch('/api/predict', {
-              method: 'POST',
-              body: formData
-            });
-
-            if (!response.ok && attempts < maxAttempts) {
-              throw new Error('Server starting...');
-            }
-
-            const data = await response.json();
-            if (data.status === 'success') {
-              setTimeout(() => {
-                this.result = data;
-                this.isAnalyzing = false;
-
-                // Dispatch event with the new result and preview image
-                const event = new CustomEvent('prediction-complete', { 
-                  detail: { 
-                    ...data, 
-                    image_url: this.imagePreview 
-                  } 
-                });
-                window.dispatchEvent(event);
-              }, 800);
-            } else {
-              alert("Error: " + data.message);
-              this.isAnalyzing = false;
-            }
-
-          } catch (e) {
-            if (attempts < maxAttempts) {
-              this.statusMessage = `Waking up server (Attempt ${attempts + 1})...`;
-              setTimeout(() => this.uploadWithRetry(formData, attempts + 1), 3000);
-            } else {
-              console.error("Analysis failed", e);
-              alert("Connection timeout. The server might be down.");
-              this.isAnalyzing = false;
-            }
-          }
-        },
-
-        resetSession() {
-          this.imagePreview = null;
-          this.result = null;
-        }
-      }
-    }
-
-    function historyTable() {
-      return {
-        searchQuery: '',
-        filterModel: 'all',
-        sortColumn: 'date',
-        sortDir: 'desc',
-        zoomImage: null, // Image modal
-        showConfirm: false,
-        confirmMessage: '',
-        confirmAction: null,
-        records: [
-          {% for r in records %}
-          {
-            id: {{ r.id }},
-            prediction: "{{ r.label }}",
-            model_used: "{{ r.model_used if r.model_used else 'Engine S' }}",
-            confidence: {{ r.confidence }},
-            date: "{{ r.timestamp.strftime('%Y-%m-%d %H:%M') if r.timestamp else 'N/A' }}",
-            image_url: "{{ url_for('static', filename='uploads/' + r.image_filename) if r.image_filename else '/static/img/placeholder.jpg' }}",
-            inference_time: {{ r.inference_time if r.inference_time else 0 }}
-          },
-          {% endfor %}
-        ],
-
-        init() {
-          window.addEventListener('prediction-complete', (e) => {
-            const newRecord = e.detail;
-            this.records.unshift({
-              id: Date.now(),
-              prediction: newRecord.label,
-              model_used: newRecord.model_used,
-              confidence: newRecord.confidence,
-              date: new Date().toLocaleString('en-SG', {
-                timeZone: 'Asia/Singapore',
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: false
-              }).replace(',', ''),
-              image_url: newRecord.image_url,
-              inference_time: newRecord.latency
-            });
+      // Logic to wait for server spin-up/cold start
+      async uploadWithRetry(formData, attempts = 0) {
+        const maxAttempts = 5;
+        try {
+          const response = await fetch('/api/predict', {
+            method: 'POST',
+            body: formData
           });
-        },
 
-        get filteredRecords() {
-          return this.records
-            .filter(r => {
-              const matchesSearch = r.prediction.toLowerCase().includes(this.searchQuery.toLowerCase());
-              const matchesModel = this.filterModel === 'all' || r.model_used === this.filterModel;
-              return matchesSearch && matchesModel;
-            })
-            .sort((a, b) => {
-              let valA = a[this.sortColumn];
-              let valB = b[this.sortColumn];
-
-              if (this.sortColumn === 'date') {
-                valA = new Date(valA);
-                valB = new Date(valB);
-              }
-
-              if (this.sortColumn === 'confidence') {
-                valA = Number(valA);
-                valB = Number(valB);
-              }
-
-              if (valA < valB) return this.sortDir === 'asc' ? -1 : 1;
-              if (valA > valB) return this.sortDir === 'asc' ? 1 : -1;
-              return 0;
-            });
-        },
-
-        toggleSort(column) {
-          if (this.sortColumn === column) {
-            this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc';
-          } else {
-            this.sortColumn = column;
-            this.sortDir = 'asc';
+          if (!response.ok && attempts < maxAttempts) {
+            throw new Error('Server starting...');
           }
-        },
 
-        exportCSV() {
-          let csv = "ID,Prediction,Model,Confidence,Date,Inference Time\n";
-          this.records.forEach(r => csv += `${r.id},${r.prediction},${r.model_used},${r.confidence},${r.date},${r.inference_time}\n`);
-          const blob = new Blob([csv], { type: 'text/csv' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url; a.download = 'greenvision_logs.csv'; a.click();
-        },
+          const data = await response.json();
+          if (data.status === 'success') {
+            setTimeout(() => {
+              this.result = data;
+              this.isAnalyzing = false;
 
-        viewImage(imageUrl) {
-          this.zoomImage = imageUrl;
-        },
-
-        clearHistory() {
-          // Show modal instead of alert
-          this.confirmMessage = "Are you sure you want to wipe all history? This cannot be undone.";
-          this.confirmAction = async () => {
-            try {
-              const response = await fetch("/clear_history", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" }
+              // Dispatch event with the new result and preview image
+              const event = new CustomEvent('prediction-complete', { 
+                detail: { 
+                  ...data, 
+                  image_url: this.imagePreview 
+                } 
               });
+              window.dispatchEvent(event);
+            }, 800);
+          } else {
+            alert("Error: " + data.message);
+            this.isAnalyzing = false;
+          }
 
-              if (response.ok) {
-                this.records = [];
-              } else {
-                const data = await response.json();
-                console.error(data.error || "Could not clear history.");
-              }
-            } catch (e) {
-              console.error(e);
-            }
-          };
-          this.showConfirm = true;
+        } catch (e) {
+          if (attempts < maxAttempts) {
+            this.statusMessage = `Waking up server (Attempt ${attempts + 1})...`;
+            setTimeout(() => this.uploadWithRetry(formData, attempts + 1), 3000);
+          } else {
+            console.error("Analysis failed", e);
+            alert("Connection timeout. The server might be down.");
+            this.isAnalyzing = false;
+          }
         }
+      },
+
+      resetSession() {
+        this.imagePreview = null;
+        this.result = null;
       }
     }
-  </script>
+  }
 
-  <style>
-    @keyframes drift-slow { 0% { transform: translate(0,0); } 50% { transform: translate(6px,-10px); } 100% { transform: translate(0,0); } }
-    @keyframes drift-alt { 0% { transform: translate(0,0); } 50% { transform: translate(-6px,8px); } 100% { transform: translate(0,0); } }
-    .animate-drift-slow { animation: drift-slow 22s ease-in-out infinite; }
-    .animate-drift-alt { animation: drift-alt 27s ease-in-out infinite; }
-    @keyframes fade-up { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
-    .animate-fade-up { animation: fade-up 0.7s ease-out forwards; }
-  </style>
+  function historyTable() {
+    return {
+      searchQuery: '',
+      filterModel: 'all',
+      sortColumn: 'date',
+      sortDir: 'desc',
+      zoomImage: null, // Image modal
+      showConfirm: false,
+      confirmMessage: '',
+      confirmAction: null,
+      records: [
+        {% for r in records %}
+        {
+          id: {{ r.id }},
+          prediction: "{{ r.label }}",
+          model_used: "{{ r.model_used if r.model_used else 'Engine S' }}",
+          confidence: {{ r.confidence }},
+          date: "{{ r.timestamp.strftime('%Y-%m-%d %H:%M') if r.timestamp else 'N/A' }}",
+          image_url: "{{ url_for('static', filename='uploads/' + r.image_filename) if r.image_filename else '/static/img/placeholder.jpg' }}",
+          inference_time: {{ r.inference_time if r.inference_time else 0 }}
+        },
+        {% endfor %}
+      ],
 
-  {% endblock %}
+      init() {
+        window.addEventListener('prediction-complete', (e) => {
+          const newRecord = e.detail;
+          this.records.unshift({
+            id: Date.now(),
+            prediction: newRecord.label,
+            model_used: newRecord.model_used,
+            confidence: newRecord.confidence,
+            date: new Date().toLocaleString('en-SG', {
+              timeZone: 'Asia/Singapore',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            }).replace(',', ''),
+            image_url: newRecord.image_url,
+            inference_time: newRecord.latency
+          });
+        });
+      },
+
+      get filteredRecords() {
+        return this.records
+          .filter(r => {
+            const matchesSearch = r.prediction.toLowerCase().includes(this.searchQuery.toLowerCase());
+            const matchesModel = this.filterModel === 'all' || r.model_used === this.filterModel;
+            return matchesSearch && matchesModel;
+          })
+          .sort((a, b) => {
+            let valA = a[this.sortColumn];
+            let valB = b[this.sortColumn];
+
+            if (this.sortColumn === 'date') {
+              valA = new Date(valA);
+              valB = new Date(valB);
+            }
+
+            if (this.sortColumn === 'confidence') {
+              valA = Number(valA);
+              valB = Number(valB);
+            }
+
+            if (valA < valB) return this.sortDir === 'asc' ? -1 : 1;
+            if (valA > valB) return this.sortDir === 'asc' ? 1 : -1;
+            return 0;
+          });
+      },
+
+      toggleSort(column) {
+        if (this.sortColumn === column) {
+          this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          this.sortColumn = column;
+          this.sortDir = 'asc';
+        }
+      },
+
+      exportCSV() {
+        let csv = "ID,Prediction,Model,Confidence,Date,Inference Time\n";
+        this.records.forEach(r => csv += `${r.id},${r.prediction},${r.model_used},${r.confidence},${r.date},${r.inference_time}\n`);
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'greenvision_logs.csv'; a.click();
+      },
+
+      viewImage(imageUrl) {
+        this.zoomImage = imageUrl;
+      },
+
+      clearHistory() {
+        // Show modal instead of alert
+        this.confirmMessage = "Are you sure you want to wipe all history? This cannot be undone.";
+        this.confirmAction = async () => {
+          try {
+            const response = await fetch("/clear_history", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" }
+            });
+
+            if (response.ok) {
+              this.records = [];
+            } else {
+              const data = await response.json();
+              console.error(data.error || "Could not clear history.");
+            }
+          } catch (e) {
+            console.error(e);
+          }
+        };
+        this.showConfirm = true;
+      }
+    }
+  }
+</script>
+
+<style>
+  @keyframes drift-slow { 0% { transform: translate(0,0); } 50% { transform: translate(6px,-10px); } 100% { transform: translate(0,0); } }
+  @keyframes drift-alt { 0% { transform: translate(0,0); } 50% { transform: translate(-6px,8px); } 100% { transform: translate(0,0); } }
+  .animate-drift-slow { animation: drift-slow 22s ease-in-out infinite; }
+  .animate-drift-alt { animation: drift-alt 27s ease-in-out infinite; }
+  @keyframes fade-up { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+  .animate-fade-up { animation: fade-up 0.7s ease-out forwards; }
+</style>
+
+{% endblock %}
