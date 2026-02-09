@@ -1,5 +1,5 @@
 from app.utils.database import db
-from datetime import datetime
+from datetime import datetime, timezone # Import timezone
 
 class Prediction(db.Model):
     __tablename__ = 'prediction'
@@ -12,7 +12,10 @@ class Prediction(db.Model):
     confidence = db.Column(db.Float, nullable=False)
     model_used = db.Column(db.String(50), nullable=False)
     image_filename = db.Column(db.String(255), nullable=False)
-    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    # Updated to resolve DeprecationWarning
+    timestamp = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+    
     inference_time = db.Column(db.Integer, nullable=True)
 
     # Relationship to easily access user data if needed

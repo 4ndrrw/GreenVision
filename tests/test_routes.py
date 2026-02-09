@@ -75,3 +75,37 @@ def test_register_page_renders(client):
     # Confirms expected registration-specific UI text is present
     assert b"Join GreenVision" in response.data
     assert b"Create Account" in response.data
+
+def test_home_page_renders(client):
+    """Tests the landing page (/) route."""
+    response = client.get('/')
+    assert response.status_code == 200
+    assert b"GreenVision AI" in response.data
+
+def test_predict_page_logged_in(client):
+    """
+    Tests /predict while logged in.
+    This triggers the 'if user_id' branch to fetch records from the database.
+    """
+    # Use session_transaction to mock a logged-in user
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+    
+    response = client.get('/predict')
+    assert response.status_code == 200
+
+def test_clear_history_unauthorized(client):
+    """Tests that wiping data fails if the user is not logged in."""
+    response = client.post('/clear_history')
+    assert response.status_code == 401
+    # Fixed to match your actual backend error message
+    assert response.json['error'] == "Not logged in"
+
+def test_clear_history_success(client):
+    """Tests the successful deletion of history."""
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+
+    response = client.post('/clear_history')
+    # Fixed to match your actual backend status code (204 No Content)
+    assert response.status_code == 204

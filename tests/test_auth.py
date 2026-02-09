@@ -3,11 +3,17 @@ from app.app import create_app
 from app.utils.database import db
 from app.models.user import User
 
-# ---------- Pytest Fixture ----------
+
+# -------------------------------------------------
+# Pytest Fixture: Flask Test Client with In-Memory DB
+# -------------------------------------------------
 
 @pytest.fixture
 def client():
-    # Inject the in-memory DB configuration into the factory
+    """
+    Creates a Flask test client using an in-memory SQLite database.
+    Ensures DB is setup and torn down for isolation between tests.
+    """
     app = create_app({
         'TESTING': True,
         'SQLALCHEMY_DATABASE_URI': 'sqlite:///:memory:'
@@ -21,15 +27,16 @@ def client():
             db.drop_all()
 
 
-# ---------- Registration Tests ----------
+# -------------------------------------------------
+# Registration Tests
+# -------------------------------------------------
 
 def test_register_success(client):
     """
-    Verifies successful registration of a new user.
-    Checks:
-    - POST /register accepts valid input
-    - Success message is flashed
-    - User is persisted in the database
+    Successful registration:
+    - Valid input accepted
+    - Success message flashed
+    - User persisted in DB
     """
     response = client.post('/register', data={
         'username': 'newuser',
@@ -44,8 +51,8 @@ def test_register_success(client):
 
 def test_register_duplicate(client):
     """
-    Verifies that duplicate usernames are rejected.
-    Triggers the `if User.find_by_username(...)` branch.
+    Duplicate username is rejected:
+    - Triggers `if User.find_by_username(...)` branch
     """
     with client.application.app_context():
         User.create('existinguser', 'pass123')
@@ -60,25 +67,34 @@ def test_register_duplicate(client):
 
 def test_register_empty_fields(client):
     """
-    Verifies registration fails when username or password is empty.
-    Triggers the `if not username or not password` branch.
+    Registration fails with empty username or password:
+    - Triggers `if not username or not password` branch
     """
     response = client.post('/register', data={'username':'', 'password':''}, follow_redirects=True)
     assert b"Please fill out all fields." in response.data
 
 
-# ---------- API Username Check Tests ----------
+def test_register_page_get(client):
+    """GET /register should return 200."""
+    response = client.get('/register')
+    assert response.status_code == 200
+
+
+# -------------------------------------------------
+# API Username Check Tests
+# -------------------------------------------------
 
 def test_api_username_available_and_taken(client):
     """
-    Verifies the /api/check_username endpoint.
-    Covers both existing and non-existing usernames.
+    /api/check_username endpoint:
+    - Returns False for available username
+    - Returns True for taken username
     """
-    # Username does not exist
+    # Available username
     res1 = client.get('/api/check_username?username=available')
     assert res1.get_json()['exists'] is False
 
-    # Username exists
+    # Taken username
     with client.application.app_context():
         User.create('taken', 'pass123')
 
@@ -88,22 +104,23 @@ def test_api_username_available_and_taken(client):
 
 def test_api_username_empty_query(client):
     """
-    Verifies /api/check_username returns False for empty username.
-    Triggers the `if not username` branch.
+    Empty query should return False:
+    - Triggers `if not username` branch
     """
     res = client.get('/api/check_username?username=')
     assert res.get_json()['exists'] is False
 
 
-# ---------- Login Tests ----------
+# -------------------------------------------------
+# Login Tests
+# -------------------------------------------------
 
 def test_login_success(client):
     """
-    Verifies successful login.
-    Confirms:
+    Successful login:
     - Correct credentials authenticate user
-    - Success message is flashed
-    - Session is established
+    - Success message flashed
+    - Session established
     """
     with client.application.app_context():
         User.create('testuser', 'secret')
@@ -117,10 +134,7 @@ def test_login_success(client):
 
 
 def test_login_wrong_password(client):
-    """
-    Verifies login fails with wrong password.
-    Triggers the password check branch.
-    """
+    """Login fails if password is incorrect."""
     with client.application.app_context():
         User.create('testuser', 'secret')
 
@@ -133,10 +147,7 @@ def test_login_wrong_password(client):
 
 
 def test_login_nonexistent_user(client):
-    """
-    Verifies login fails if username does not exist.
-    Triggers the `if user is None` branch.
-    """
+    """Login fails if user does not exist."""
     response = client.post('/login', data={
         'username': 'ghost',
         'password': 'pass'
@@ -146,10 +157,7 @@ def test_login_nonexistent_user(client):
 
 
 def test_login_empty_username(client):
-    """
-    Verifies login fails if username field is empty.
-    Triggers the `if not username` branch.
-    """
+    """Login fails if username field is empty."""
     response = client.post('/login', data={
         'username': '',
         'password': 'pass'
@@ -159,10 +167,7 @@ def test_login_empty_username(client):
 
 
 def test_login_empty_password(client):
-    """
-    Verifies login fails if password field is empty.
-    Triggers the `if not password` branch.
-    """
+    """Login fails if password field is empty."""
     response = client.post('/login', data={
         'username': 'testuser',
         'password': ''
@@ -171,15 +176,32 @@ def test_login_empty_password(client):
     assert b"Please enter your password." in response.data
 
 
-# ---------- Logout Test ----------
+def test_login_page_get(client):
+    """GET /login should return 200."""
+    response = client.get('/login')
+    assert response.status_code == 200
+
+
+# -------------------------------------------------
+# Logout Test
+# -------------------------------------------------
 
 def test_logout(client):
     """
-    Verifies logout functionality.
-    Confirms:
-    - Session is cleared
-    - User redirected to login page
-    - Flash message is displayed
+    Logout functionality:
+    - Session cleared
+    - Redirected to login page
+    - Flash message displayed
     """
     response = client.get('/logout', follow_redirects=True)
     assert b"You have been logged out safely." in response.data
+
+
+# -------------------------------------------------
+# User Model Tests
+# -------------------------------------------------
+
+def test_user_repr():
+    """User model __repr__ returns expected string."""
+    user = User(username="CoverageBot")
+    assert repr(user) == "<User CoverageBot>"
