@@ -2,190 +2,265 @@
 {% block content %}
 
 <style>
-  /* Interaction Animations */
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-4px); }
-    40% { transform: translateX(4px); }
-    60% { transform: translateX(-3px); }
-    80% { transform: translateX(3px); }
+  /* 
+    Shared Login/Register Overlay Styles 
+    (Could be moved to global css, but kept here for encapsulation as requested)
+  */
+  .auth-override {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    background: white;
+    display: flex;
+    flex-direction: row; /* Default for desktop */
   }
-  .shake { animation: shake 0.3s ease; }
 
-  .fade-error { animation: fadeIn 0.25s ease; }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  /* Right-side Visual Gradient (Teal/Mint "Growth" Theme) */
+  .animated-mesh-mint {
+    background-color: #042f2e; /* teal-950 */
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(170,80%,40%,0.3) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(160,70%,60%,0.2) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(180,60%,30%,0.5) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(150,80%,50%,0.3) 0px, transparent 50%);
+    background-size: 140% 140%;
+    animation: meshFlow 25s ease infinite alternate;
   }
 
-  /* Focus States */
-  .input-focus:focus {
-    outline: none;
-    border-color: #10b981; /* emerald-500 */
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  @keyframes meshFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
   }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Input Animations */
+  .auth-input {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .auth-input:focus {
+    transform: translateY(-2px);
+    border-color: #10b981;
+  }
+  
+  /* Password Strength Bar Transitions */
+  .strength-bar { transition: width 0.4s ease, background-color 0.4s ease; }
 </style>
 
-<div class="flex justify-center items-center py-10">
-  <div class="w-full max-w-md bg-white border border-emerald-100 rounded-[28px] shadow-[0_40px_90px_-60px_rgba(6,78,59,0.3)] p-8 md:p-10 space-y-7 animate-fade-up">
-
-    <div class="space-y-2 text-center">
-      <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-emerald-50 mb-2">
-        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+<div class="auth-override font-sans">
+  
+  <!-- CLEAN LEFT SIDE (Form) -->
+  <div class="w-full lg:w-[40%] bg-white flex flex-col justify-center px-10 md:px-16 lg:px-20 relative z-20 overflow-y-auto">
+    
+    <!-- Top Nav Actions -->
+    <div class="absolute top-8 left-8 flex gap-4 text-sm animate-fade z-50">
+      <a href="/" class="flex items-center gap-2 text-slate-400 hover:text-emerald-600 transition-colors group">
+        <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
         </svg>
-      </div>
-      <h2 class="text-2xl md:text-3xl font-bold text-emerald-900">Join GreenVision</h2>
-      <p class="text-sm text-gray-500">Create an account to track your history.</p>
+        Back to Home
+      </a>
     </div>
 
-    <form id="registerForm" method="POST" action="/register" class="space-y-5" novalidate>
+    <div class="max-w-md w-full mx-auto space-y-8 animate-fade-up py-16">
 
-      <!-- --- Flash Messages --- -->
+      <div class="space-y-3">
+        <h2 class="text-3xl font-bold text-slate-900">Start your journey</h2>
+        <p class="text-slate-500">Create an account to track your vegetable classification history.</p>
+      </div>
+
+      <!-- Flash Messages -->
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-          <div class="space-y-2">
+          <div class="space-y-3">
             {% for category, message in messages %}
-              <p class="text-sm {% if category == 'success' %}text-emerald-600{% else %}text-red-500{% endif %} font-semibold fade-error">
+              <div class="p-3 rounded-lg text-sm font-medium border-l-4 
+                {% if category == 'success' %} bg-emerald-50 border-emerald-500 text-emerald-700 
+                {% else %} bg-red-50 border-red-500 text-red-700 {% endif %}">
                 {{ message }}
-              </p>
+              </div>
             {% endfor %}
           </div>
         {% endif %}
       {% endwith %}
 
-      <div id="usernameGroup" class="space-y-2">
-        <label class="text-sm font-semibold text-emerald-900">Username</label>
-        <div class="relative">
-          <input id="username" name="username" type="text" placeholder="Username" autocomplete="off"
-                 class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm input-focus transition-all" />
-        </div>
-        <p id="usernameStatus" class="text-[10px] mt-1 text-gray-400 uppercase tracking-wider font-medium">
-          Choose a unique name for your account.
-        </p>
-      </div>
-
-      <div id="passwordGroup" class="space-y-2">
-        <label class="text-sm font-semibold text-emerald-900">Password</label>
-        <div class="relative">
-          <input id="password" name="password" type="password" placeholder="••••••••"
-                 class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm pr-12 input-focus transition-all" />
-          
-          <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-emerald-600 transition-colors"
-                  onclick="toggleVisibility('password','passIcon')" tabindex="-1">
-            <svg id="passIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M3 3l18 18M10.584 10.587A2 2 0 0 0 12 14a2 2 0 0 0 1.414-.586M9.88 4.586A9.557 9.557 0 0 1 12 4.25c4.5 0 8.25 2.75 10 6.75a10.523 10.523 0 0 1-1.695 2.582M6.228 6.228C4.37 7.342 2.95 9.138 2 11c1.75 4 5.5 6.75 10 6.75 1.184 0 2.324-.18 3.4-.515" />
-            </svg>
-          </button>
-        </div>
-
-        <div class="mt-2 flex items-center justify-between text-[10px] uppercase tracking-widest font-bold">
-          <div class="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden mr-4">
-            <div id="passwordStrengthBar" class="h-full w-0 bg-red-400 transition-all duration-300"></div>
+      <form id="registerForm" method="POST" action="/register" class="space-y-5" novalidate>
+        
+        <!-- Username Input -->
+        <div class="space-y-1 group">
+          <div class="flex justify-between items-baseline">
+             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 group-focus-within:text-emerald-600 transition-colors">Username</label>
+             <span id="usernameStatus" class="text-[10px] font-bold tracking-wider uppercase"></span>
           </div>
-          <span id="passwordStrengthText" class="text-gray-400 whitespace-nowrap">Too Short</span>
+          <input 
+            id="username"
+            type="text" 
+            name="username" 
+            placeholder="Choose a username"
+            required
+            autocomplete="off"
+            class="auth-input w-full px-0 py-3 border-b-2 border-slate-200 bg-transparent text-slate-900 placeholder-transparent focus:outline-none focus:border-emerald-500 text-lg"
+          >
         </div>
-        <p id="passwordError" class="text-xs text-red-500 hidden fade-error mt-1"></p>
-      </div>
 
-      <div id="confirmGroup" class="space-y-2">
-        <label class="text-sm font-semibold text-emerald-900">Confirm Password</label>
-        <div class="relative">
-          <input id="confirm_password" type="password" placeholder="••••••••"
-                 class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm pr-12 input-focus transition-all" />
-          
-          <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-emerald-600 transition-colors"
-                  onclick="toggleVisibility('confirm_password','confIcon')" tabindex="-1">
-            <svg id="confIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M3 3l18 18M10.584 10.587A2 2 0 0 0 12 14a2 2 0 0 0 1.414-.586M9.88 4.586A9.557 9.557 0 0 1 12 4.25c4.5 0 8.25 2.75 10 6.75a10.523 10.523 0 0 1-1.695 2.582M6.228 6.228C4.37 7.342 2.95 9.138 2 11c1.75 4 5.5 6.75 10 6.75 1.184 0 2.324-.18 3.4-.515" />
-            </svg>
+        <!-- Password Input -->
+        <div class="space-y-2 group relative">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 group-focus-within:text-emerald-600 transition-colors">Password</label>
+          <input 
+            id="password"
+            type="password" 
+            name="password" 
+            placeholder="Create a password"
+            required
+            class="auth-input w-full px-0 py-3 border-b-2 border-slate-200 bg-transparent text-slate-900 placeholder-transparent focus:outline-none focus:border-emerald-500 text-lg pr-10"
+          >
+          <button type="button" onclick="toggleVisibility('password')" class="absolute bottom-4 right-0 text-slate-400 hover:text-emerald-600">
+             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
           </button>
         </div>
-        <p id="confirmError" class="mt-1 text-xs text-red-500 hidden fade-error">Passwords do not match</p>
-        <p id="confirmSuccess" class="mt-1 text-xs text-emerald-600 hidden fade-error">✓ Passwords match</p>
-      </div>
 
-      <button class="w-full bg-emerald-600 text-white py-3.5 rounded-xl text-sm font-bold shadow-md shadow-emerald-100 transition-all hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-[0.98]">
-        Create Account
-      </button>
+        <!-- Strength Meter -->
+        <div class="flex items-center gap-3 mt-1">
+           <div class="flex-1 h-1 bg-slate-100 rounded-full overflow-hidden">
+             <div id="passwordStrengthBar" class="h-full w-0 bg-red-400 strength-bar"></div>
+           </div>
+           <span id="passwordStrengthText" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest w-16 text-right">Weak</span>
+        </div>
 
-      <div class="flex items-center gap-4 text-[10px] text-gray-400 uppercase tracking-widest pt-2">
-        <span class="flex-1 h-px bg-gray-100"></span>
-        <span>Other Methods</span>
-        <span class="flex-1 h-px bg-gray-100"></span>
-      </div>
+        <!-- Confirm Password -->
+        <div class="space-y-2 group relative" id="confirmGroup">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 group-focus-within:text-emerald-600 transition-colors">Confirm Password</label>
+          <input 
+            id="confirm_password"
+            type="password" 
+            placeholder="Repeat password"
+            required
+            class="auth-input w-full px-0 py-3 border-b-2 border-slate-200 bg-transparent text-slate-900 placeholder-transparent focus:outline-none focus:border-emerald-500 text-lg"
+          >
+          <p id="confirmError" class="absolute -bottom-5 left-0 text-[10px] text-red-500 font-bold hidden">PASSWORDS DO NOT MATCH</p>
+        </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <button type="button" class="flex items-center justify-center py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="h-5 w-5" />
-        </button>
-        <button type="button" class="flex items-center justify-center py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" class="h-5 w-5" />
-        </button>
-      </div>
-    </form>
+        <!-- Action Buttons -->
+        <div class="pt-6 space-y-4">
+          <button class="w-full py-4 bg-emerald-600 text-white rounded-xl font-bold shadow-lg shadow-emerald-200 hover:bg-emerald-700 hover:shadow-emerald-500/30 hover:-translate-y-1 transition-all duration-300">
+            Create Account
+          </button>
+          
+          <div class="text-center">
+             <span class="text-slate-400 text-sm">Already have an account?</span>
+             <a href="/login" class="text-emerald-600 font-bold hover:underline ml-1">Log In</a>
+          </div>
+        </div>
 
-    <div class="pt-2 text-center">
-      <p class="text-sm text-gray-500 mb-3">Already have an account?</p>
-      <a href="/login" class="inline-block w-full px-4 py-3 rounded-xl border border-emerald-600 text-sm font-bold text-emerald-600 hover:bg-emerald-50 transition-all">
-        Sign In to GreenVision
-      </a>
+      </form>
     </div>
 
   </div>
+
+  <!-- IMPRESSIVE RIGHT SIDE (Visual) -->
+  <div class="hidden lg:flex w-[60%] relative flex-col justify-between p-12 md:p-16 animated-mesh-mint text-white overflow-hidden">
+    
+    <!-- Decorative floating elements -->
+    <div class="absolute top-1/3 right-1/4 w-80 h-80 bg-teal-400/20 rounded-full blur-[90px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-emerald-400/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <!-- Branding (Right aligned to balance) -->
+    <div class="relative z-10 w-full flex justify-end animate-fade-up animate-delay-1">
+      <div class="flex items-center gap-3 opacity-80">
+        <span class="text-lg font-medium tracking-wide">Join the Community</span>
+        <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-md border border-white/20">
+          <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centerpiece Content -->
+    <div class="relative z-10 max-w-lg ml-auto text-right space-y-6 animate-fade-up animate-delay-2">
+      <h1 class="text-5xl font-bold leading-tight">
+        Grow smarter with <br/>
+        <span class="text-teal-300">every scan.</span>
+      </h1>
+      <p class="text-lg text-emerald-100/80 leading-relaxed">
+        Join thousands of farmers and agronomists using AI to predict harvest quality. 
+        Analyze, Grade, and Optimize in real-time.
+      </p>
+      
+      <!-- Growth Pill -->
+      <div class="inline-flex items-center gap-4 px-5 py-3 rounded-2xl glass-card mt-4 float-right">
+        <div class="text-right">
+          <span class="block text-xs text-emerald-200/70">Community Data</span>
+          <span class="block text-sm font-bold text-white">+24% Accuracy</span>
+        </div>
+        <div class="h-8 w-12 flex items-end justify-between gap-1">
+           <div class="w-2 bg-teal-400/50 rounded-t-sm h-[40%]"></div>
+           <div class="w-2 bg-teal-400/70 rounded-t-sm h-[60%]"></div>
+           <div class="w-2 bg-teal-400 rounded-t-sm h-[80%]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Copyright -->
+    <div class="relative z-10 text-xs text-emerald-200/40 text-right animate-fade-up animate-delay-3">
+      Secure Encryption • Data Privacy • 24/7 Support
+    </div>
+
+  </div>
+
 </div>
 
 <script>
-  /* --- Element Selectors --- */
-  const usernameInput = document.getElementById('username');
-  const usernameStatus = document.getElementById('usernameStatus');
-  const passwordInput = document.getElementById('password');
-  const confirmInput = document.getElementById('confirm_password');
-  const strengthBar = document.getElementById('passwordStrengthBar');
-  const strengthText = document.getElementById('passwordStrengthText');
-  const registerForm = document.getElementById('registerForm');
-
-  /* --- Toggle Password Visibility --- */
-  function toggleVisibility(inputId, iconId) {
-    const input = document.getElementById(inputId);
-    const icon = document.getElementById(iconId);
-    const isHidden = input.type === "password";
-    input.type = isHidden ? "text" : "password";
-    
-    icon.innerHTML = isHidden 
-      ? '<path d="M2 12s3.5-6.5 10-6.5 10 6.5 10 6.5-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/>' 
-      : '<path d="M3 3l18 18M10.584 10.587A2 2 0 0 0 12 14a2 2 0 0 0 1.414-.586M9.88 4.586A9.557 9.557 0 0 1 12 4.25c4.5 0 8.25 2.75 10 6.75a10.523 10.523 0 0 1-1.695 2.582M6.228 6.228C4.37 7.342 2.95 9.138 2 11c1.75 4 5.5 6.75 10 6.75 1.184 0 2.324-.18 3.4-.515" />';
+  /* --- Shared Logic --- */
+  function toggleVisibility(id) {
+    const el = document.getElementById(id);
+    el.type = el.type === 'password' ? 'text' : 'password';
   }
 
-  /* --- Live Username Check --- */
+  /* --- Username Availability --- */
+  const usernameInput = document.getElementById('username');
+  const usernameStatus = document.getElementById('usernameStatus');
   let checkTimeout = null;
+
   usernameInput.addEventListener('input', () => {
     clearTimeout(checkTimeout);
     const value = usernameInput.value.trim();
     
     if (!value) {
-      usernameStatus.textContent = 'Choose a unique name for your account.';
-      usernameStatus.className = 'text-[10px] mt-1 text-gray-400 uppercase tracking-wider font-medium';
+      usernameStatus.textContent = '';
       return;
     }
 
-    usernameStatus.textContent = 'Verifying...';
+    usernameStatus.textContent = 'CHECKING...';
+    usernameStatus.className = 'text-[10px] font-bold tracking-wider uppercase text-slate-400';
+
     checkTimeout = setTimeout(() => {
       fetch(`/api/check_username?username=${encodeURIComponent(value)}`)
         .then(res => res.json())
         .then(data => {
           if (data.exists) {
-            usernameStatus.textContent = 'Username Unavailable';
-            usernameStatus.className = 'text-[10px] mt-1 text-red-500 uppercase tracking-wider font-bold';
+            usernameStatus.textContent = 'TAKEN';
+            usernameStatus.className = 'text-[10px] font-bold tracking-wider uppercase text-red-500';
           } else {
-            usernameStatus.textContent = '✓ Username Available';
-            usernameStatus.className = 'text-[10px] mt-1 text-emerald-500 uppercase tracking-wider font-bold';
+            usernameStatus.textContent = 'AVAILABLE';
+            usernameStatus.className = 'text-[10px] font-bold tracking-wider uppercase text-emerald-500';
           }
         });
     }, 400);
   });
 
-  /* --- Password Strength Logic --- */
+  /* --- Password Strength --- */
+  const passwordInput = document.getElementById('password');
+  const strengthBar = document.getElementById('passwordStrengthBar');
+  const strengthText = document.getElementById('passwordStrengthText');
+
   passwordInput.addEventListener('input', () => {
     const val = passwordInput.value;
     let score = 0;
@@ -193,32 +268,42 @@
     if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
     if (/[^A-Za-z0-9]/.test(val) && val.length >= 8) score++;
 
-    const widths = ['33%', '66%', '100%'];
+    const widths = ['10%', '50%', '100%'];
     const colors = ['bg-red-400', 'bg-amber-400', 'bg-emerald-500'];
-    const labels = ['Weak', 'Fair', 'Strong'];
+    const labels = ['WEAK', 'GOOD', 'STRONG'];
+    const textColors = ['text-red-400', 'text-amber-400', 'text-emerald-500'];
 
     if (val.length === 0) {
       strengthBar.style.width = '0';
-      strengthText.textContent = 'Too Short';
+      strengthText.textContent = 'WEAK';
+      strengthText.className = 'text-[10px] font-bold text-slate-400 uppercase tracking-widest w-16 text-right';
     } else {
       const idx = Math.min(score, 2);
       strengthBar.style.width = widths[idx];
-      strengthBar.className = `h-full ${colors[idx]} transition-all duration-300`;
+      strengthBar.className = `h-full strength-bar ${colors[idx]}`;
       strengthText.textContent = labels[idx];
+      strengthText.className = `text-[10px] font-bold uppercase tracking-widest w-16 text-right ${textColors[idx]}`;
     }
   });
 
-  /* --- Form Validation --- */
-  registerForm.addEventListener('submit', (e) => {
-    let isValid = true;
-    
-    if (passwordInput.value !== confirmInput.value) {
-      isValid = false;
-      document.getElementById('confirmGroup').classList.add('shake');
-      setTimeout(() => document.getElementById('confirmGroup').classList.remove('shake'), 400);
-    }
+  /* --- Validation --- */
+  const registerForm = document.getElementById('registerForm');
+  const confirmInput = document.getElementById('confirm_password');
+  const confirmError = document.getElementById('confirmError');
 
-    if (!isValid) e.preventDefault();
+  registerForm.addEventListener('submit', (e) => {
+    if (passwordInput.value !== confirmInput.value) {
+      e.preventDefault();
+      confirmError.classList.remove('hidden');
+      document.getElementById('confirmGroup').classList.add('animate-pulse'); // Simple feedback
+    }
+  });
+
+  confirmInput.addEventListener('input', () => {
+    if (confirmError.classList.contains('hidden')) return;
+    if (passwordInput.value === confirmInput.value) {
+      confirmError.classList.add('hidden');
+    }
   });
 </script>
 
