@@ -118,11 +118,8 @@
     }
 
     /* Applied once user scrolls — creates floating glass effect */
-    nav.primary-nav.nav-scrolled .nav-pill {
-      background-color: rgba(255, 255, 255, 0.92);
-      border-color: rgba(16, 185, 129, 0.2);
-      box-shadow: 0 14px 40px -28px rgba(6, 78, 59, 0.30);
-      backdrop-filter: blur(28px);
+    nav.primary-nav.nav-scrolled {
+      /* Handled by JS utility classes now for simplicity, or keep minimal resets here */
     }
 
     /* Enables animated underline effect on nav links */
@@ -169,74 +166,45 @@
 <body class="bg-gradient-to-b from-emerald-50 via-white to-white text-gray-900 min-h-screen antialiased">
 
   <!-- ---------- Primary Navigation Bar ---------- -->
-  <nav class="primary-nav w-full fixed top-0 z-50 mt-6">
-    <div class="max-w-[90rem] mx-auto px-4">
+  <!-- ---------- Primary Navigation Bar (Enterprise Full-Width) ---------- -->
+  <nav class="primary-nav w-full fixed top-0 z-50 h-20 flex items-center transition-all duration-300 border-b border-transparent">
+    <div class="max-w-[90rem] w-full mx-auto px-6 lg:px-8 flex items-center">
 
-      <!-- Glassmorphic nav container -->
-      <div
-        class="nav-pill flex items-center justify-between
-               px-8 py-3 rounded-full border border-gray-200/70
-               bg-white/60 backdrop-blur-xl
-               shadow-[0_14px_40px_-28px_rgba(6,78,59,0.35)]
-               transition-all duration-300">
+      <!-- Brand logo + name -->
+      <a href="/" class="flex items-center gap-2 group">
+        <!-- SVG logo -->
+        <svg class="h-8 w-8 transition-transform group-hover:scale-105 duration-300" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="#10B981" />
+          <circle cx="20" cy="20" r="12" fill="white" fill-opacity="0.92" />
+          <circle cx="20" cy="20" r="4" fill="#064E3B" />
+        </svg>
 
-        <!-- Brand logo + name -->
-        <div class="flex items-center gap-2">
-          <!-- SVG logo: layered circles to suggest AI vision -->
-          <svg
-            class="h-9 w-9"
-            viewBox="0 0 40 40"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <circle cx="20" cy="20" r="20" fill="#10B981" />
-            <circle cx="20" cy="20" r="12" fill="white" fill-opacity="0.92" />
-            <circle cx="20" cy="20" r="4" fill="#064E3B" />
-          </svg>
+        <span class="font-bold tracking-tight text-slate-900 text-lg">
+          GreenVision AI
+        </span>
+      </a>
 
-          <span class="font-bold tracking-tight text-emerald-900">
-            GreenVision AI
-          </span>
-        </div>
-
-        <!-- Navigation links -->
-        <div class="flex items-center space-x-8 text-sm font-medium">
-
-          <a href="/" class="text-gray-600 hover:text-emerald-700 transition-colors">
-            Home
-          </a>
-
-          <a href="/predict" class="text-gray-600 hover:text-emerald-700 transition-colors">
-            Predict
-          </a>
-
-          <!-- Conditional rendering based on user session -->
-          {% if session.get("user_id") %}
-            <a
-              href="/logout"
-              class="px-5 py-2 bg-emerald-900 text-white rounded-full shadow-md
-                     hover:-translate-y-0.5 hover:bg-emerald-800
-                     active:scale-[0.97] transition-all duration-200"
-            >
-              Log Out
-            </a>
-          {% else %}
-            <a href="/login" class="text-gray-600 hover:text-emerald-700 transition-colors">
-              Login
-            </a>
-            <a 
-              href="/register" 
-              class="px-5 py-2 bg-emerald-600 text-white rounded-full shadow-md
-                     hover:-translate-y-0.5 hover:bg-emerald-700
-                     active:scale-[0.97] transition-all duration-200"
-            >
-              Register
-            </a>
-          {% endif %}
-
-        </div>
+      <!-- Navigation links (Right Aligned) -->
+      <div class="hidden md:flex items-center space-x-10 text-sm font-medium ml-auto mr-8">
+        <a href="/" class="nav-link text-slate-600 hover:text-emerald-700 transition-colors">Home</a>
+        <a href="/predict" class="nav-link text-slate-600 hover:text-emerald-700 transition-colors">Analysis</a>
       </div>
+
+      <!-- Auth Buttons (Right) -->
+      <div class="flex items-center gap-4">
+        {% if session.get("user_id") %}
+          <a href="/logout" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log Out</a>
+          <a href="/dashboard" class="px-5 py-2 bg-emerald-600 text-white text-sm font-semibold rounded-lg shadow-sm hover:bg-emerald-700 transition-all active:scale-[0.98]">
+            Dashboard
+          </a>
+        {% else %}
+          <a href="/login" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log in</a>
+          <a href="/register" class="px-5 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg shadow-sm hover:bg-slate-800 transition-all active:scale-[0.98]">
+            Get Started
+          </a>
+        {% endif %}
+      </div>
+
     </div>
   </nav>
 
@@ -331,8 +299,17 @@
         Toggles navbar scroll state to enhance contrast and depth
       */
       const onScroll = () => {
-        if (window.scrollY > 10) nav.classList.add("nav-scrolled");
-        else nav.classList.remove("nav-scrolled");
+        if (window.scrollY > 10) {
+          nav.classList.add("nav-scrolled");
+          // Add border and background on scroll
+          nav.classList.add("bg-white/90", "backdrop-blur-md", "shadow-sm", "border-slate-200/80");
+          nav.classList.remove("border-transparent");
+        } else {
+          nav.classList.remove("nav-scrolled");
+          // Reset to transparent
+          nav.classList.remove("bg-white/90", "backdrop-blur-md", "shadow-sm", "border-slate-200/80");
+          nav.classList.add("border-transparent");
+        }
       };
 
       window.addEventListener("scroll", onScroll, { passive: true });
