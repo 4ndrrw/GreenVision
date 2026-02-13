@@ -73,7 +73,7 @@ def test_register_page_renders(client):
     assert response.status_code == 200
 
     # Confirms expected registration-specific UI text is present
-    assert b"Join GreenVision" in response.data
+    assert b"Start your journey" in response.data
     assert b"Create Account" in response.data
 
 def test_home_page_renders(client):
