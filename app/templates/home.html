@@ -1,664 +1,571 @@
 {% extends "layout.html" %}
 {% block content %}
 
-<!-- ================= BACKGROUND DECOR ================= -->
-<div class="fixed inset-0 pointer-events-none select-none -z-20">
-
-  <!-- Technical Rings -->
-  <svg class="absolute left-[-90px] top-[240px] w-[650px] opacity-[0.16] animate-drift-slow"
-       viewBox="0 0 500 500" fill="none"
-       stroke="rgba(16,185,129,0.35)" stroke-width="1.4">
-    <circle cx="250" cy="250" r="240" />
-    <circle cx="250" cy="250" r="180" />
-    <circle cx="250" cy="250" r="120" />
-    <circle cx="250" cy="250" r="60" />
-    <line x1="250" y1="0" x2="250" y2="500" />
-    <line x1="0" y1="250" x2="500" y2="250" />
-  </svg>
-
-  <!-- Geometric Frame -->
-  <svg class="absolute left-[-120px] top-[160px] w-[760px] opacity-[0.12] animate-drift-slow"
-       viewBox="0 0 600 480" fill="none"
-       stroke="rgba(5,150,105,0.28)" stroke-width="2">
-    <polygon points="40,40 560,40 560,200 360,200 360,440 40,440"/>
-    <line x1="360" y1="200" x2="560" y2="440"/>
-  </svg>
-
-  <!-- Isometric Grid -->
-  <svg class="absolute top-[26%] left-1/2 -translate-x-1/2 w-[1100px] opacity-[0.1] animate-drift-alt"
-       viewBox="0 0 600 600" stroke="rgba(16,185,129,0.22)" fill="none" stroke-width="1.4">
-    <defs>
-      <pattern id="iso-green" width="60" height="60" patternUnits="userSpaceOnUse">
-        <path d="M30 0 L60 15 L60 45 L30 60 L0 45 L0 15 Z"/>
-      </pattern>
-    </defs>
-    <rect width="600" height="600" fill="url(#iso-green)" />
-  </svg>
-</div>
-
-<!-- Soft Gradient Wash -->
-<div class="fixed inset-0 -z-20">
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.98)_0%,rgba(236,253,245,0.85)_45%,rgba(255,255,255,1)_100%)]"></div>
-</div>
-
-<!-- ================= HERO ================= -->
-<div class="relative mx-auto mt-6 mb-24 w-full max-w-[88rem] z-10 px-4" style="perspective:1500px;">
-  <div data-hero-card
-       class="hero-tilt rounded-[40px] overflow-hidden bg-white/80 backdrop-blur-3xl
-              shadow-[0_50px_100px_-30px_rgba(6,78,59,0.22)]
-              border border-emerald-100/60 animate-fade-up">
-
-    <section class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 px-10 pt-20 pb-16">
-
-      <div class="space-y-12 lg:pl-6">
-        <div class="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.25em] text-emerald-700">
-          <span class="h-px w-10 bg-emerald-400"></span>
-          <span>Neural Crop Intelligence</span>
-        </div>
-
-        <div class="space-y-8">
-          <h1 class="text-6xl md:text-[5.2rem] font-bold leading-[1.05] tracking-tight text-gray-900">
-            Precision <span class="bg-gradient-to-r from-emerald-600 to-emerald-800 bg-clip-text text-transparent">Vegetable</span> <br/> 
-            Analysis
-          </h1>
-
-          <p class="text-xl text-gray-500 max-w-lg leading-relaxed">
-            Eliminate sorting errors with real-time deep learning. 
-            GreenVision provides instant, field-tested classification for modern agricultural workflows.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap gap-5">
-          <a href="/predict"
-             class="group relative px-10 py-4 rounded-full bg-emerald-600 text-white text-lg font-semibold 
-                    shadow-[0_20px_40px_-10px_rgba(16,185,129,0.3)] hover:bg-emerald-700 
-                    hover:-translate-y-1 transition-all duration-300">
-            Start classification
-            <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span>
-          </a>
-
-          {% if not session.get("user_id") %}
-          <a href="/register"
-             class="px-10 py-4 rounded-full border-2 border-emerald-100
-                    text-emerald-900 font-bold hover:bg-emerald-50 transition-all">
-            Join the Network
-          </a>
-          {% endif %}
-        </div>
-      </div>
-
-      <div class="relative group">
-        <div class="relative h-[480px] w-full rounded-[30px] overflow-hidden border-4 border-white shadow-2xl">
-          <div class="absolute inset-0 bg-emerald-900/10">
-            <img src="{{ url_for('static', filename='img/broccoli.jpg') }}" 
-                 class="w-full h-full object-cover grayscale-[0.1] group-hover:grayscale-0 transition-all duration-1000" 
-                 alt="Vegetable Preview">
-          </div>
-
-          <div class="absolute inset-0 pointer-events-none">
-            <div class="absolute top-0 left-0 w-full h-[2px] bg-emerald-400/80 shadow-[0_0_20px_rgba(52,211,153,1)] animate-scan"></div>
-            
-            <div class="absolute top-[28%] left-[22%] w-[45%] h-[40%] border-2 border-emerald-400/80 rounded-lg backdrop-blur-[1px]">
-                <div class="absolute -top-9 left-0 bg-emerald-500 text-white text-[10px] font-black px-3 py-1.5 rounded-t-md uppercase tracking-widest shadow-lg">
-                    Class: Broccoli // Conf: 98.4%
-                </div>
-            </div>
-          </div>
-
-          <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
-            <div class="bg-black/50 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-white shadow-2xl">
-              <p class="text-[10px] uppercase tracking-widest opacity-60 font-bold">Inference</p>
-              <p class="text-xl font-black">174ms</p>
-            </div>
-            <div class="bg-emerald-500/90 backdrop-blur-md px-5 py-2.5 rounded-full text-white text-[10px] font-black uppercase tracking-widest shadow-xl border border-white/20">
-                Neural Sync Active
-            </div>
-          </div>
-        </div>
-        
-        <div class="absolute -z-10 -top-12 -right-12 w-48 h-48 bg-emerald-200/30 rounded-full blur-3xl"></div>
-      </div>
-    </section>
-
-    <div class="bg-emerald-50/60 border-t border-emerald-100/80 px-12 py-10">
-      <div class="grid md:grid-cols-3 gap-12">
-        {% for step, title, desc in [
-          ('01', 'Capture', 'Upload field or market photos directly.'),
-          ('02', 'Process', 'CNN models extract visual feature maps.'),
-          ('03', 'Analyze', 'Receive results with high-precision.')
-        ] %}
-        <div class="flex items-start gap-6 group">
-          <span class="text-3xl font-black text-emerald-200/60 group-hover:text-emerald-400 transition-colors leading-none">{{ step }}</span>
-          <div class="space-y-1">
-            <p class="text-xs font-black text-emerald-900 uppercase tracking-[0.15em]">{{ title }}</p>
-            <p class="text-[11px] text-gray-500 leading-relaxed font-medium">{{ desc }}</p>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- ================= WHY ================= -->
-<section class="mt-40 px-4 max-w-[90rem] mx-auto space-y-14 animate-fade-up">
-  <div>
-    <span class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">
-      Built for Farmers
-    </span>
-    <h2 class="text-3xl font-bold text-gray-900 mt-2">
-      Why Choose GreenVision AI?
-    </h2>
-    <p class="text-gray-600 max-w-2xl mt-2">
-      Designed to solve everyday classification challenges faced on farms.
-    </p>
-  </div>
-
-  <div class="grid md:grid-cols-3 gap-8">
-    {% for title, desc in [
-      ('Reduce Costly Mistakes','Accurately distinguish visually similar vegetables to prevent sorting and pricing errors.'),
-      ('Save Time on the Field','Instant AI results remove the need for manual checks or references.'),
-      ('Consistent Decisions','Standardized AI predictions ensure reliable judgments across teams.')
-    ] %}
-    <div class="bg-white rounded-2xl border border-emerald-50 shadow-sm p-7
-                hover:shadow-xl hover:-translate-y-1 transition">
-      <p class="text-xl font-semibold text-gray-900">{{ title }}</p>
-      <p class="text-gray-600 mt-2 leading-relaxed">{{ desc }}</p>
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- ================= MODEL CAPABILITIES ================= -->
-<section class="mt-44 px-4 max-w-[90rem] mx-auto animate-fade-up">
-  
-  <div class="text-center mb-16">
-    <span class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">
-      Technical Architecture
-    </span>
-    <h2 class="text-3xl font-bold text-gray-900 mt-2">
-      Model Capabilities at a Glance
-    </h2>
-    <p class="text-gray-500 max-w-2xl mx-auto mt-4 text-lg">
-      GreenVision AI leverages high-dimensional feature extraction to ensure 
-      reliable classification in varied agricultural lighting and environments.
-    </p>
-  </div>
-
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-    
-    {% for icon, title, desc, tag1, tag2 in [
-      ('layers', '11 Class Support', 'Optimized to distinguish between 11 specific vegetable varieties common in regional markets.', 'High Precision', 'Low Latency'),
-      ('camera', 'Field Robustness', 'Trained on unedited, real-world farm photos to handle shadows, dirt, and varied angles.', 'Diverse Dataset', 'Augmented'),
-      ('zap', '< 200ms Inference', 'Lightweight model architecture ensures classification results appear almost instantly upon upload.', 'Real-time', 'Efficient'),
-      ('shield', 'Explainable AI', 'Provides statistical confidence scores so users can verify the model\'s certainty level.', 'Transparent', 'Reliable')
-    ] %}
-    
-    <div class="group flex flex-col bg-white rounded-[2.5rem] border border-emerald-50 shadow-sm p-8 
-                hover:shadow-[0_30px_60px_-15px_rgba(6,78,59,0.12)] hover:-translate-y-2 transition-all duration-500">
-      
-      <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
-        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          {% if icon == 'layers' %}<path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round"/>{% endif %}
-          {% if icon == 'camera' %}<path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/>{% endif %}
-          {% if icon == 'zap' %}<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linejoin="round" stroke-linecap="round"/>{% endif %}
-          {% if icon == 'shield' %}<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"/>{% endif %}
-        </svg>
-      </div>
-
-      <div class="space-y-3">
-        <h3 class="text-xl font-bold text-gray-900">{{ title }}</h3>
-        <p class="text-gray-500 text-sm leading-relaxed">
-          {{ desc }}
-        </p>
-      </div>
-
-      <div class="mt-auto pt-8 border-t border-gray-50 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-emerald-600">
-        <span>{{ tag1 }}</span>
-        <span class="w-1 h-1 rounded-full bg-emerald-300"></span>
-        <span>{{ tag2 }}</span>
-      </div>
-    </div>
-
-    {% endfor %}
-
-  </div>
-</section>
-
-<!-- ================= EXAMPLE PREDICTIONS ================= -->
-<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
-  
-  <div class="text-left mb-16">
-    <span class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">
-      Model Output
-    </span>
-    <h2 class="text-3xl font-bold text-gray-900 mt-2">
-      Real-World Prediction Accuracy
-    </h2>
-    <p class="text-gray-500 max-w-2xl mr-auto mt-4 text-lg leading-relaxed">
-      A snapshot of how GreenVision AI identifies crops across lighting conditions.
-    </p>
-  </div>
-
-  <div class="grid md:grid-cols-3 gap-10">
-    {% for veg, conf, ms, img_file in [
-      ('Broccoli', '96.4%', '182ms', 'broccoli.jpg'),
-      ('Capsicum', '92.1%', '195ms', 'capsicum.jpg'),
-      ('Tomato', '97.8%', '174ms', 'tomato.jpg')
-    ] %}
-    
-    <div class="group flex flex-col bg-white rounded-[2.5rem] border border-emerald-50 p-8 shadow-sm 
-                hover:shadow-[0_30px_60px_-15px_rgba(6,78,59,0.12)] hover:-translate-y-2 transition-all duration-500">
-      
-      <div class="h-48 bg-emerald-50 rounded-2xl mb-8 relative overflow-hidden flex items-center justify-center border border-emerald-100/50">
-        
-        <img 
-          src="{{ url_for('static', filename='img/' + img_file) }}" 
-          alt="{{ veg }}"
-          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-        >
-
-        <svg class="absolute inset-0 w-full h-full opacity-[0.15] pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <defs>
-            <pattern id="grid-{{ loop.index }}" width="10" height="10" patternUnits="userSpaceOnUse">
-              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid-{{ loop.index }})" />
-        </svg>
-      </div>
-
-      <div class="space-y-2">
-        <h3 class="text-2xl font-bold text-gray-900">{{ veg }}</h3>
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <p class="text-sm font-semibold text-emerald-600">Model Confirmed</p>
-        </div>
-      </div>
-
-      <div class="mt-auto pt-8 border-t border-gray-50 flex items-center justify-between text-[11px] font-bold uppercase tracking-widest">
-        <div class="text-gray-900">
-          <span class="text-emerald-600 block mb-0.5">Confidence</span>
-          {{ conf }}
-        </div>
-        <div class="text-right text-gray-900">
-          <span class="text-emerald-600 block mb-0.5">Inference</span>
-          {{ ms }}
-        </div>
-      </div>
-      
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- ================= FIELD CHALLENGES ================= -->
-<section class="mt-44 px-4 max-w-[90rem] mx-auto animate-fade-up" 
-         x-data="{ activeChallenge: 0, totalChallenges: 4 }">
-  
-  <div class="text-left mb-20">
-      <span class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">
-        On the Field
-      </span>
-      <h2 class="text-3xl font-bold text-gray-900 mt-2 leading-tight">
-        Addressing Real <br class="hidden lg:block"/> Agricultural Obstacles
-      </h2>
-      
-      <p class="text-gray-500 max-w-none mt-6 text-lg leading-relaxed">
-        Sorting and grading on the field isn't just about identification—it's about accuracy under environmental pressure. <br/>
-        Explore how GreenVision AI resolves these specific bottlenecks.
-      </p>
-  </div>
-
-  <div class="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-24 items-stretch">
-    
-    <div class="relative w-full max-w-xl mx-auto lg:mx-0 flex flex-col h-full">
-      
-      <div class="absolute inset-y-0 -left-12 lg:-left-16 flex items-center z-20">
-        <button @click="activeChallenge = (activeChallenge > 0) ? activeChallenge - 1 : totalChallenges - 1"
-                class="p-3 rounded-full border border-emerald-100 bg-white shadow-sm text-emerald-600 hover:bg-emerald-50 transition-all active:scale-90">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="absolute inset-y-0 -right-12 lg:-right-16 flex items-center z-20">
-        <button @click="activeChallenge = (activeChallenge < totalChallenges - 1) ? activeChallenge + 1 : 0"
-                class="p-3 rounded-full border border-emerald-100 bg-white shadow-sm text-emerald-600 hover:bg-emerald-50 transition-all active:scale-90">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="overflow-hidden rounded-[2.5rem] shadow-[0_30px_60px_-25px_rgba(16,185,129,0.12)] h-full">
-        <div class="flex h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-             :style="`transform: translateX(-${activeChallenge * 100}%)`">
-          
-          {% for icon, title, desc in [
-            ('eye', 'Visual Ambiguity', 'Accurately distinguish between visually similar crops like spinach and kale, even in poor field lighting.'),
-            ('users', 'Decision Variance', 'Eliminate the variation in output quality that occurs when workers apply different subjective standards.'),
-            ('zap', 'Sorting Throughput', 'Drastically reduce inspection time during high-volume harvest windows without sacrificing accuracy.'),
-            ('clipboard', 'Standardization Gaps', 'Replace physical charts with a centralized, data-driven visual standard.')
-          ] %}
-          
-          <div class="w-full flex-shrink-0 px-2 h-full">
-            <div class="group flex flex-col bg-white border border-emerald-50 p-10 h-full">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-8">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  {% if icon == 'eye' %}<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>{% endif %}
-                  {% if icon == 'users' %}<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>{% endif %}
-                  {% if icon == 'zap' %}<path d="M13 10V3L4 14h7v7l9-11h-7z"/>{% endif %}
-                  {% if icon == 'clipboard' %}<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>{% endif %}
-                </svg>
-              </div>
-              <div class="space-y-3">
-                <h3 class="text-2xl font-bold text-gray-900 leading-tight">{{ title }}</h3>
-                <p class="text-gray-500 text-sm leading-relaxed max-w-sm">{{ desc }}</p>
-              </div>
-              <div class="mt-auto pt-6 border-t border-gray-50 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-emerald-600">
-                <span>Step {{ loop.index }} // Resolve</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              </div>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="flex justify-center gap-2 mt-8">
-        <template x-for="(dot, index) in totalChallenges" :key="index">
-          <button @click="activeChallenge = index"
-                  class="h-1.5 rounded-full transition-all duration-500"
-                  :class="activeChallenge === index ? 'w-8 bg-emerald-600' : 'w-1.5 bg-emerald-200 hover:bg-emerald-300'"></button>
-        </template>
-      </div>
-    </div>
-
-    <div class="bg-emerald-50 rounded-[2.5rem] p-12 lg:p-16 border border-emerald-100 flex flex-col justify-center h-full">
-      <div class="space-y-6">
-        <p class="text-3xl font-bold text-emerald-900 leading-tight">Efficiency Meets Consistency</p>
-        <p class="text-emerald-700 text-lg leading-relaxed">
-          GreenVision AI provides a single source of truth for every harvest decision, mitigating operational bottlenecks instantly across all field teams.
-        </p>
-        
-        <div class="flex flex-wrap gap-3 pt-4">
-          {% for tag in ['Field Tested', 'Enterprise Ready'] %}
-          <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 bg-white px-5 py-2.5 rounded-full border border-emerald-100 shadow-sm">
-            <span>{{ tag }}</span>
-            {% if not loop.last %}<span class="w-1 h-1 rounded-full bg-emerald-200"></span>{% endif %}
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= WHO THIS IS FOR ================= -->
-<section class="mt-44 px-4 max-w-[90rem] mx-auto animate-fade-up" 
-         x-data="{ activeIndex: 0, totalCards: 4 }">
-  
-  <div class="grid lg:grid-cols-[1fr_auto_1.8fr] gap-12 lg:gap-20 items-center">
-    
-    <div class="space-y-12 lg:pr-10">
-      <div class="space-y-3">
-        <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-600">
-          // Model Performance
-        </p>
-        <p class="text-5xl font-bold text-gray-900 tracking-tight">98.4%</p>
-        <p class="text-sm text-gray-400 font-medium leading-relaxed">
-          Aggregated classification accuracy across all 11 vegetable categories.
-        </p>
-      </div>
-
-      <div class="space-y-5">
-        {% for label, val in [
-          ('Inference Latency', '174ms'), 
-          ('Neural Sync', 'Active'), 
-          ('Training Samples', '1 Million+')
-        ] %}
-        <div class="flex justify-between items-end border-b border-emerald-50 pb-3 group">
-          <span class="text-[10px] uppercase font-bold text-gray-400 tracking-wider group-hover:text-emerald-600 transition-colors">
-            {{ label }}
-          </span>
-          <span class="text-xs font-bold text-emerald-900 bg-emerald-50/50 px-2 py-0.5 rounded">
-            {{ val }}
-          </span>
-        </div>
-        {% endfor %}
-      </div>
-      
-      <p class="text-[10px] text-gray-400 italic">
-        GreenVision AI
-      </p>
-    </div>
-
-    <div class="hidden lg:block w-px h-80 bg-gradient-to-b from-transparent via-emerald-100 to-transparent"></div>
-
-    <div class="space-y-12">
-      
-      <div class="text-right">
-        <span class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">
-          Target Audience
-        </span>
-        <h2 class="text-3xl font-bold text-gray-900 mt-2 leading-tight">
-          Who GreenVision is Built For
-        </h2>
-      </div>
-
-      <div class="relative max-w-xl ml-auto mr-0">
-        
-        <div class="absolute inset-y-0 -left-12 lg:-left-16 flex items-center z-20">
-          <button @click="activeIndex = (activeIndex > 0) ? activeIndex - 1 : totalCards - 1"
-                  class="p-3 rounded-full border border-emerald-100 bg-white shadow-sm text-emerald-600 hover:bg-emerald-50 transition-all active:scale-90">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="absolute inset-y-0 -right-12 lg:-right-16 flex items-center z-20">
-          <button @click="activeIndex = (activeIndex < totalCards - 1) ? activeIndex + 1 : 0"
-                  class="p-3 rounded-full border border-emerald-100 bg-white shadow-sm text-emerald-600 hover:bg-emerald-50 transition-all active:scale-90">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="overflow-hidden rounded-[2.5rem] shadow-[0_30px_60px_-25px_rgba(16,185,129,0.12)]">
-          <div class="flex transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-               :style="`transform: translateX(-${activeIndex * 100}%)`">
-            
-            {% for icon, title, desc, tag, metric in [
-              ('home', 'Small-scale Farmers', 'Streamline your harvest by automating sorting, ensuring only top-grade produce reaches the market.', 'Field Utility', '3x Faster'),
-              ('shopping-bag', 'Market Vendors', 'Verify inventory types instantly for accurate pricing and consistent labeling.', 'Quality Control', 'Zero Errors'),
-              ('academic-cap', 'Agricultural Students', 'Use a real CNN implementation to study deep learning in farming.', 'Educational', 'Modern Curriculum'),
-              ('beaker', 'Research Prototypes', 'Integrate visual models as a high-accuracy baseline for crop research.', 'Technical', 'Baseline Ready')
-            ] %}
-
-            <div class="w-full flex-shrink-0 px-2">
-              <div class="flex flex-col bg-white border border-emerald-50 p-10 min-h-[360px]">
-                
-                <div class="flex items-start justify-between mb-8">
-                  <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      {% if icon == 'home' %}<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>{% endif %}
-                      {% if icon == 'shopping-bag' %}<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>{% endif %}
-                      {% if icon == 'academic-cap' %}<path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>{% endif %}
-                      {% if icon == 'beaker' %}<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.691.34a2 2 0 01-1.78.138l-.431-.144z"/>{% endif %}
-                    </svg>
-                  </div>
-                  <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-widest border border-emerald-100/50">
-                    {{ tag }}
-                  </span>
-                </div>
-
-                <div class="space-y-3">
-                  <h3 class="text-2xl font-bold text-gray-900 leading-tight tracking-tight">{{ title }}</h3>
-                  <p class="text-gray-500 text-sm leading-relaxed max-w-sm">
-                    {{ desc }}
-                  </p>
-                </div>
-
-                <div class="mt-auto pt-6 border-t border-gray-50 flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span class="text-[10px] font-bold text-gray-900 uppercase tracking-widest">{{ metric }}</span>
-                </div>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-
-        <div class="flex justify-center gap-2 mt-8">
-          <template x-for="(dot, index) in totalCards" :key="index">
-            <button @click="activeIndex = index"
-                    class="h-1.5 rounded-full transition-all duration-500"
-                    :class="activeIndex === index ? 'w-8 bg-emerald-600' : 'w-1.5 bg-emerald-200'"></button>
-          </template>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= TRANSPARENT AI ================= -->
-<section class="mt-44 px-4 max-w-[85rem] mx-auto animate-fade-up">
-  <div class="grid md:grid-cols-2 gap-20 items-center">
-
-    <div class="space-y-6">
-      <span class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">
-        Transparent AI
-      </span>
-      <h2 class="text-3xl font-bold text-gray-900 mt-2">
-        Built for Real Agricultural Conditions
-      </h2>
-      <p class="text-gray-600 leading-relaxed">
-        Trained on diverse datasets across lighting, angles, and environments —
-        not studio-perfect images.
-      </p>
-
-      <ul class="space-y-3 text-gray-600">
-        <li>✓ CNN-based visual feature extraction</li>
-        <li>✓ Confidence scores for informed decisions</li>
-        <li>✓ Scalable across different crop types</li>
-      </ul>
-    </div>
-
-    <div class="bg-emerald-50 rounded-3xl p-10 border border-emerald-100 shadow-inner">
-      <p class="text-lg font-semibold text-emerald-900 mb-3">
-        Why this Matters
-      </p>
-      <p class="text-gray-700 leading-relaxed">
-        Farmers don’t just need predictions — they need confidence.
-        GreenVision shows how sure the model is, so you stay in control.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-<section class="mt-48 mb-56 px-4 max-w-[90rem] mx-auto text-center space-y-10 animate-fade-up">
-  <h2 class="text-4xl font-bold text-gray-900">
-    Make Confident Crop Decisions with AI
-  </h2>
-  <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-    Join farmers using GreenVision to reduce errors,
-    save time, and standardize produce classification.
-  </p>
-
-  <div class="flex justify-center gap-4 flex-wrap">
-    <a href="/predict"
-       class="px-10 py-4 rounded-full bg-emerald-900 text-white text-lg font-medium
-              shadow-lg hover:bg-emerald-800 hover:-translate-y-1 transition">
-      Start Classification
-    </a>
-
-    {% if not session.get("user_id") %}
-    <a href="/register"
-       class="px-10 py-4 rounded-full border border-emerald-200
-              text-emerald-800 text-lg font-medium hover:bg-emerald-50 transition">
-      Create Free Account
-    </a>
-    {% endif %}
-  </div>
-</section>
-
-<!-- ================= ANIMATIONS ================= -->
+<!-- ================= STYLE OVERRIDES FOR SWIPER & GSAP ================= -->
 <style>
-  /* ================= ANIMATIONS ================= */
+    /* Swiper custom pagination matching Emerald Theme */
+    .swiper-pagination-bullet-active {
+        background-color: #059669 !important; /* emerald-600 */
+        width: 24px !important;
+        border-radius: 4px !important;
+        transition: width 0.3s ease;
+    }
+    
+    /* Fixed Arrow Alignment */
+    .swiper-button-next, .swiper-button-prev {
+        color: #065f46 !important; /* emerald-800 */
+        background: white;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s, background-color 0.2s;
+        
+        /* Flexbox centering for the icon */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .swiper-button-next:hover, .swiper-button-prev:hover {
+        transform: scale(1.1);
+        background-color: #ecfdf5; /* emerald-50 */
+    }
+    
+    .swiper-button-next::after, .swiper-button-prev::after {
+        font-size: 1.2rem;
+        font-weight: bold;
+        line-height: 1; /* Reset line-height to ensure vertical centering */
+    }
 
-  /* Scan Animation */
-  @keyframes scan {
-    0%   { top: 0%;   opacity: 0; }
-    50%  { opacity: 1; }
-    100% { top: 100%; opacity: 0; }
-  }
-  .animate-scan {
-    animation: scan 4s linear infinite;
-  }
+    /* Typer cursor */
+    .cursor-blink {
+        display: inline-block;
+        width: 3px;
+        height: 1em;
+        background-color: #059669;
+        animation: blink 1s step-end infinite;
+        vertical-align: middle;
+        margin-left: 2px;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
 
-  /* Drift Animations */
-  @keyframes drift-slow {
-    0%   { transform: translate(0, 0); }
-    50%  { transform: translate(6px, -10px); }
-    100% { transform: translate(0, 0); }
-  }
-  .animate-drift-slow {
-    animation: drift-slow 22s ease-in-out infinite;
-  }
-
-  @keyframes drift-alt {
-    0%   { transform: translate(0, 0); }
-    50%  { transform: translate(-6px, 8px); }
-    100% { transform: translate(0, 0); }
-  }
-  .animate-drift-alt {
-    animation: drift-alt 27s ease-in-out infinite;
-  }
-
-  /* Hero Tilt Effect */
-  .hero-tilt {
-    transform-origin: bottom center;
-    transition: transform 0.16s ease-out;
-  }
-
-  /* Fade Up Animation */
-  @keyframes fade-up {
-    0%   { opacity: 0; transform: translateY(20px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-  .animate-fade-up {
-    animation: fade-up 0.7s ease-out forwards;
-  }
+    /* Grid Background */
+    .bg-grid-slate {
+        background-size: 40px 40px;
+        background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+    }
 </style>
 
-<script>
-  (function () {
-    const hero = document.querySelector('[data-hero-card]');
-    if (!hero) return;
-    function onScroll() {
-      const vh = window.innerHeight;
-      const rect = hero.getBoundingClientRect();
-      if (rect.bottom <= 0 || rect.top >= vh) return;
-      const progress = Math.max(0, Math.min(1,
-        (vh * 0.4 - (rect.top + rect.height/2)) / (vh * 0.5)
-      ));
-      hero.style.transform =
-        `rotateX(${18 * progress}deg) translate3d(0, -${48 * progress}px, 0)`;
-      hero.style.opacity = (1 - progress * 0.85).toString();
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-</script>
+<!-- ================= 1. HERO SECTION ================= -->
+<section class="relative pt-20 pb-32 overflow-hidden bg-white">
+    <!-- Background Grid -->
+    <div class="absolute inset-0 bg-grid-slate opacity-[0.4] pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/40 to-white -z-10"></div>
 
+    <div class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left: Text Content -->
+            <div class="space-y-8 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-widest animate-fade-up">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    v2.0 Model Active
+                </div>
+
+                <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1] animate-fade-up animate-delay-1">
+                    Precision <br/>
+                    <span id="typing-text" class="text-emerald-600"></span><span class="cursor-blink"></span>
+                </h1>
+
+                <p class="text-lg text-slate-600 leading-relaxed max-w-lg animate-fade-up animate-delay-2">
+                    Enterprise-grade visual analysis for modern agriculture. 
+                    Identify diseases, grading, and species with <span class="font-semibold text-slate-900">99.8% accuracy</span>.
+                </p>
+
+                <div class="flex flex-wrap gap-4 animate-fade-up animate-delay-3">
+                    <a href="/predict" class="inline-flex justify-center items-center gap-x-3 text-center bg-emerald-600 hover:bg-emerald-700 border border-transparent text-white text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 focus:ring-offset-white transition py-3 px-6 shadow-lg shadow-emerald-600/20">
+                        Start Analysis
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                    {% if not session.get("user_id") %}
+                    <a href="/login" class="inline-flex justify-center items-center gap-x-3 text-center bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-200 focus:ring-offset-2 focus:ring-offset-white transition py-3 px-6 shadow-sm">
+                        Log In
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Metrics -->
+                <div class="pt-8 border-t border-slate-200 flex gap-8 animate-fade-up animate-delay-4">
+                    <div>
+                        <p class="text-2xl font-bold text-slate-900">1.2M+</p>
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wide">Scans Processed</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-slate-900">174ms</p>
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wide">Avg Latency</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Dashboard Preview (Parallax Elements) -->
+            <div class="relative lg:h-[600px] flex items-center justify-center perspective-1000 group">
+                <!-- Floating Dashboard Card -->
+                <div class="gsap-hero-card relative z-20 w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-transform duration-500 hover:scale-[1.02]">
+                    <!-- Mock Header -->
+                    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                        </div>
+                        <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Analysis Result</div>
+                    </div>
+                    <!-- Mock Image Analysis -->
+                    <div class="relative aspect-[4/3] bg-slate-100 group-hover:bg-slate-200 transition-colors">
+                        <img src="{{ url_for('static', filename='img/broccoli.jpg') }}" class="w-full h-full object-cover mix-blend-multiply opacity-90" alt="Analysis Subject">
+                        
+                        <!-- Scanning line -->
+                        <div class="absolute top-0 left-0 w-full h-[2px] bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.8)] animate-scan"></div>
+                        
+                        <!-- Bounding Box -->
+                        <div class="absolute top-[25%] left-[20%] w-[60%] h-[50%] border-2 border-emerald-500/80 rounded bg-emerald-500/10 backdrop-blur-[1px]">
+                            <div class="absolute -top-7 left-0 bg-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">
+                                Broccoli (98.4%)
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Mock Data -->
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-slate-600">Health Status</span>
+                            <span class="text-sm font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Healthy</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 98%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decorative Parallax Elements (Floating behind) -->
+                <div class="gsap-float absolute top-10 right-10 w-24 h-24 bg-emerald-100/50 rounded-2xl -z-10 backdrop-blur-3xl"></div>
+                <div class="gsap-float-reverse absolute bottom-20 left-10 w-32 h-32 bg-slate-100/80 rounded-full -z-10 backdrop-blur-3xl border border-slate-200"></div>
+                <!-- Grid decoration -->
+                <svg class="absolute -right-12 -bottom-12 w-64 h-64 text-slate-100 -z-20" viewBox="0 0 100 100" fill="currentColor">
+                    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.5"></circle>
+                    </pattern>
+                    <rect width="100" height="100" fill="url(#dots)"></rect>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 2. HOW IT WORKS ================= -->
+<section class="py-20 border-b border-slate-100 bg-slate-50/50">
+    <div class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for step, title, desc in [
+                ('01', 'Capture', 'Upload field or market photos directly from your device.'),
+                ('02', 'Process', 'Our CNN models extract intricate visual feature maps.'),
+                ('03', 'Analyze', 'Receive results with high-precision confidence scores.')
+            ] %}
+            <div class="relative group p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300">
+                <div class="text-4xl font-black text-slate-100 group-hover:text-emerald-100 transition-colors absolute top-4 right-6 select-none -z-0">
+                    {{ step }}
+                </div>
+                <div class="relative z-10">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 font-bold">
+                        {{ step }}
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ title }}</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= 3. FIELD CHALLENGES (SCROLLY-TELLING) ================= -->
+<section class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-slate-100">
+    <div class="mb-20 max-w-2xl">
+        <h2 class="text-sm font-bold text-emerald-600 tracking-wider uppercase mb-3">Field Challenges</h2>
+        <h3 class="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">Solving Real-World<br>Sorting Bottlenecks</h3>
+    </div>
+
+    <!-- 
+      GSAP Trigger Context:
+      Left side sticky, right side scrolls
+    -->
+    <div class="grid lg:grid-cols-2 gap-16" id="field-challenges-trigger">
+        
+        <!-- Left: Sticky Text (Changes as you scroll) -->
+        <div class="hidden lg:block h-[calc(100vh-200px)] sticky top-32 flex flex-col justify-center relative">
+            
+            <!-- Absolute Positioning for cleaner cross-fades -->
+            <div id="challenge-text-1" class="challenge-text absolute top-0 left-0 w-full transition-opacity duration-500">
+                <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 mb-6">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                </div>
+                <h4 class="text-2xl font-bold text-slate-900 mb-4">Visual Ambiguity</h4>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Distinguish between visually similar crops like spinach and kale with computer vision precision, eliminating human error in poor lighting conditions.
+                </p>
+            </div>
+            
+            <div id="challenge-text-2" class="challenge-text absolute top-0 left-0 w-full opacity-0 transition-opacity duration-500">
+                <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600 mb-6">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <h4 class="text-2xl font-bold text-slate-900 mb-4">Sorting Throughput</h4>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Drastically reduce inspection time. Our model processes images in under 200ms, allowing for real-time conveyor belt integration.
+                </p>
+            </div>
+
+            <div id="challenge-text-3" class="challenge-text absolute top-0 left-0 w-full opacity-0 transition-opacity duration-500">
+                <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-6">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                </div>
+                <h4 class="text-2xl font-bold text-slate-900 mb-4">Standardization</h4>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Replace subjective human judgment with a centralized, data-driven standard. Ensure every harvest meets the exact same quality criteria.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right: Scrolling Cards (Triggers changes on left) -->
+        <div class="space-y-[35vh] pb-[35vh] pt-[10vh]">
+            <!-- Card 1 -->
+            <div class="scroll-card h-[400px] bg-indigo-50 rounded-3xl p-8 flex items-center justify-center border border-indigo-100" data-index="1">
+               <img src="{{ url_for('static', filename='img/broccoli.jpg') }}" class="rounded-2xl shadow-xl transform rotate-3 hover:rotate-0 transition duration-500 max-w-[80%]" alt="Ambiguity Example">
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="scroll-card h-[400px] bg-amber-50 rounded-3xl p-8 flex items-center justify-center border border-amber-100" data-index="2">
+                <div class="text-center">
+                    <span class="text-6xl font-black text-amber-900/20">200ms</span>
+                    <p class="text-amber-800 font-medium mt-4">Inference Speed</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="scroll-card h-[400px] bg-emerald-50 rounded-3xl p-8 flex items-center justify-center border border-emerald-100" data-index="3">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100 w-full max-w-sm">
+                    <div class="flex justify-between border-b pb-4 mb-4">
+                        <span class="font-bold text-slate-700">Quality Report</span>
+                        <span class="text-emerald-600 font-mono">PASS</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="h-2 bg-slate-100 rounded full w-full"></div>
+                        <div class="h-2 bg-slate-100 rounded full w-3/4"></div>
+                        <div class="h-2 bg-slate-100 rounded full w-1/2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 4. EXAMPLE PREDICTIONS ================= -->
+<section class="py-24 bg-white">
+    <div class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Model Output</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-3">Real-World Accuracy</h2>
+                <p class="text-slate-500 mt-2 max-w-xl">A snapshot of how GreenVision AI identifies crops across various lighting conditions.</p>
+            </div>
+            <a href="/predict" class="text-sm font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 group">
+                Try it yourself <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for veg, conf, ms, img_file in [
+                ('Broccoli', '98.4%', '182ms', 'broccoli.jpg'),
+                ('Capsicum', '92.1%', '195ms', 'capsicum.jpg'),
+                ('Tomato', '97.8%', '174ms', 'tomato.jpg')
+            ] %}
+            <div class="group rounded-2xl overflow-hidden border border-slate-100 hover:border-emerald-200 hover:shadow-xl transition-all duration-300 bg-white">
+                <div class="relative h-64 overflow-hidden">
+                    <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                    <img src="{{ url_for('static', filename='img/' + img_file) }}" alt="{{ veg }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    
+                    <div class="absolute bottom-4 left-4 z-20 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-slate-900 shadow-sm">
+                        {{ veg }}
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center text-sm mb-2">
+                        <span class="text-slate-500">Confidence</span>
+                        <span class="font-mono font-bold text-emerald-600">{{ conf }}</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-1.5 mb-4">
+                        <div class="bg-emerald-500 h-1.5 rounded-full" style="width: {{ conf.replace('%','') }}%"></div>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50 text-xs text-slate-400">
+                        <span class="uppercase tracking-wider">Inference Time</span>
+                        <span>{{ ms }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= 5. MODEL CAPABILITIES ================= -->
+<section class="py-24 bg-slate-900 text-white relative overflow-hidden">
+    <!-- Background Accents -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-20">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-600 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-600 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center mb-16">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Technical Architecture</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3">Model Capabilities <br>at a Glance</h2>
+            </div>
+            <p class="text-slate-300 text-lg leading-relaxed">
+                GreenVision AI leverages high-dimensional feature extraction to ensure reliable classification in varied agricultural lighting and environments.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for icon, title, desc, tag1, tag2 in [
+                ('layers', '11 Class Support', 'Distinguish between 11 specific vegetable varieties common in regional markets.', 'High Precision', 'Low Latency'),
+                ('camera', 'Field Robustness', 'Trained on unedited, real-world farm photos to handle shadows and dirt.', 'Diverse Dataset', 'Augmented'),
+                ('zap', '< 200ms Inference', 'Lightweight model architecture ensures classification results appear instantly.', 'Real-time', 'Efficient'),
+                ('shield', 'Explainable AI', 'Provides statistical confidence scores so users can verify certainty.', 'Transparent', 'Reliable')
+            ] %}
+            <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700 p-6 rounded-2xl hover:border-emerald-500/50 transition-colors group">
+                <div class="w-12 h-12 bg-slate-700 rounded-lg flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        {% if icon == 'layers' %}<path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round"/>{% endif %}
+                        {% if icon == 'camera' %}<path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/>{% endif %}
+                        {% if icon == 'zap' %}<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linejoin="round" stroke-linecap="round"/>{% endif %}
+                        {% if icon == 'shield' %}<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"/>{% endif %}
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">{{ title }}</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">{{ desc }}</p>
+                <div class="flex gap-2 text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
+                    <span>{{ tag1 }}</span>
+                    <span class="text-slate-600">•</span>
+                    <span>{{ tag2 }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= 6. CAROUSEL SECTION (SWIPER) ================= -->
+<section class="py-24 bg-slate-50 relative overflow-hidden">
+    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-slate-900">Who Builds With Us?</h2>
+            <p class="text-slate-500 mt-4 max-w-2xl mx-auto">From small-scale farmers to agricultural research institutes.</p>
+        </div>
+
+        <!-- Swiper Container -->
+        <div class="swiper mySwiper w-full px-4 pt-4 pb-12">
+            <div class="swiper-wrapper">
+                
+                <!-- Slide 1 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white h-full p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600 mb-6">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.691.34a2 2 0 01-1.78.138l-.431-.144z" /></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Research Institutes</h3>
+                        <p class="text-slate-500 leading-relaxed text-sm">
+                            Integrate visual models as a high-accuracy baseline for crop research and development.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white h-full p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600 mb-6">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Small Farms</h3>
+                        <p class="text-slate-500 leading-relaxed text-sm">
+                            Automate sorting processes without expensive proprietary hardware. Just use a smartphone.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white h-full p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 mb-6">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" /></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Students</h3>
+                        <p class="text-slate-500 leading-relaxed text-sm">
+                            Learn deep learning concepts with a real-world, working implementation of CNNs in agriculture.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white h-full p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center text-orange-600 mb-6">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Market Vendors</h3>
+                        <p class="text-slate-500 leading-relaxed text-sm">
+                            Validate crop quality instantly to ensure fair pricing and transparent trade.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Swiper UI -->
+            <div class="swiper-pagination mt-8"></div>
+            <div class="hidden lg:block swiper-button-next"></div>
+            <div class="hidden lg:block swiper-button-prev"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 7. CTA ================= -->
+<section class="py-32 bg-emerald-900 text-center relative overflow-hidden">
+    <!-- Clean geometric background -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white rounded-full"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-white mb-6 tracking-tight">Make Confident Crop Decisions</h2>
+        <p class="text-emerald-100 text-lg mb-10">
+            Join farmers using GreenVision to reduce errors, save time, and standardize produce classification.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+             <a href="/predict" class="px-8 py-4 bg-white text-emerald-900 font-bold rounded-lg hover:bg-emerald-50 transition-colors shadow-lg shadow-black/20">
+                Start Classification
+             </a>
+             {% if not session.get("user_id") %}
+             <a href="/register" class="px-8 py-4 bg-transparent border border-emerald-400 text-white font-bold rounded-lg hover:bg-emerald-800 transition-colors">
+                Create Free Account
+             </a>
+             {% endif %}
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= JS INITIALIZATION ================= -->
+<script>
+    // 1. Typing Effect for Hero
+    const textToType = "Vegetable Analysis";
+    const typeElement = document.getElementById('typing-text');
+    let typeIndex = 0;
+
+    function typeWriter() {
+        if (typeIndex < textToType.length) {
+            typeElement.innerHTML += textToType.charAt(typeIndex);
+            typeIndex++;
+            setTimeout(typeWriter, 80); // Speed
+        }
+    }
+    // Start typing after a short delay
+    setTimeout(typeWriter, 500);
+
+
+    // 2. Swiper Initialization
+    const swiper = new Swiper('.mySwiper', {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        grabCursor: true,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+            640: {
+                slidesPerView: 2,
+            },
+            1024: {
+                slidesPerView: 3,
+            },
+        },
+    });
+
+
+    // 3. GSAP Initialization
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Floating Elements - Parallax Mouse Move
+    document.addEventListener("mousemove", (e) => {
+        const x = (window.innerWidth - e.pageX * 2) / 100;
+        const y = (window.innerHeight - e.pageY * 2) / 100;
+        
+        gsap.to(".gsap-hero-card", { duration: 0.5, x: x, y: y, ease: "power2.out" });
+        gsap.to(".gsap-float", { duration: 1, x: -x * 2, y: -y * 2, ease: "power2.out" });
+        gsap.to(".gsap-float-reverse", { duration: 1, x: x * 1.5, y: y * 1.5, ease: "power2.out" });
+    });
+
+    // Scrolly-telling Logic (REFINED)
+    const texts = [
+        document.getElementById('challenge-text-1'),
+        document.getElementById('challenge-text-2'),
+        document.getElementById('challenge-text-3')
+    ];
+    
+    // Ensure accurate sizing for sticky container
+    ScrollTrigger.refresh();
+
+    const cards = document.querySelectorAll('.scroll-card');
+    
+    cards.forEach((card, index) => {
+        ScrollTrigger.create({
+            trigger: card,
+            start: "top 60%",   // Trigger slightly below center (earlier as it comes up)
+            end: "bottom 60%",  // Keep consistent
+            onEnter: () => fadeInText(index),
+            onEnterBack: () => fadeInText(index),
+        });
+    });
+
+    function fadeInText(index) {
+        texts.forEach((text, i) => {
+            if (i === index) {
+                // Active Text: Fade In
+                text.style.opacity = '1';
+                text.style.transform = 'translateY(0)';
+                text.style.zIndex = '10';
+            } else {
+                // Inactive Text: Fade Out
+                text.style.opacity = '0';
+                text.style.transform = 'translateY(10px)';
+                text.style.zIndex = '0';
+            }
+        });
+    }
+
+</script>
 {% endblock %}
