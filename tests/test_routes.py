@@ -55,7 +55,7 @@ def test_login_page_renders(client):
 
     # Verifies branding and primary CTA text exists in the rendered HTML
     assert b"Welcome Back" in response.data
-    assert b"Sign in" in response.data
+    assert b"Sign In" in response.data
 
 
 def test_register_page_renders(client):
@@ -73,7 +73,7 @@ def test_register_page_renders(client):
     assert response.status_code == 200
 
     # Confirms expected registration-specific UI text is present
-    assert b"Start your journey" in response.data
+    assert b"Start your Journey" in response.data
     assert b"Create Account" in response.data
 
 def test_home_page_renders(client):

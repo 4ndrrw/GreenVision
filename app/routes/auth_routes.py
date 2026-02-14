@@ -22,7 +22,7 @@ def register():
         flash("Account created! Please log in.", "success")
         return redirect(url_for("auth.login"))
 
-    return render_template("register.html", title="Register | GreenVision AI")
+    return render_template("auth.html", mode="register", title="Join | GreenVision AI")
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
@@ -51,7 +51,7 @@ def login():
         flash(f"Welcome back, {username}!", "success")
         return redirect(url_for("main.home"))
 
-    return render_template("login.html", title="Login | GreenVision AI")
+    return render_template("auth.html", mode="login", title="Login | GreenVision AI")
 
 @auth_bp.route("/api/check_username")
 def api_check_username():
