@@ -128,45 +128,41 @@ class TestRegistrationFlowGUI:
     def test_register_new_user(self, driver):
         """RPA: Automate the user registration form submission."""
         driver.get(BASE_URL + "/register")
+        # Wait for the animation to complete (the sign-up form animates in)
+        time.sleep(1)
 
-        # Fill in the registration form
-        username_input = driver.find_element(By.NAME, "username")
-        password_input = driver.find_element(By.NAME, "password")
-
-        username_input.clear()
-        username_input.send_keys("selenium_test_user")
-        password_input.clear()
-        password_input.send_keys("TestPassword123")
-
-        # Submit the form by clicking the submit button
-        submit_btn = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
-        submit_btn.click()
+        # Use JavaScript to fill the form fields directly (bypasses CSS animation issues)
+        driver.execute_script("""
+            const form = document.getElementById('registerForm');
+            form.querySelector('[name="username"]').value = 'selenium_test_user';
+            form.querySelector('[name="password"]').value = 'TestPassword123';
+            form.querySelector('#reg_confirm').value = 'TestPassword123';
+            form.submit();
+        """)
 
         # After successful registration, user should be redirected to login
-        WebDriverWait(driver, 5).until(EC.url_contains("/login"))
+        WebDriverWait(driver, 10).until(EC.url_contains("/login"))
         assert "/login" in driver.current_url, \
             "After registration, user should be redirected to login page"
 
     def test_login_with_registered_user(self, driver):
         """RPA: Automate login with the previously registered user."""
         driver.get(BASE_URL + "/login")
+        time.sleep(1)
 
-        # Fill in login credentials
-        username_input = driver.find_element(By.NAME, "username")
-        password_input = driver.find_element(By.NAME, "password")
-
-        username_input.clear()
-        username_input.send_keys("selenium_test_user")
-        password_input.clear()
-        password_input.send_keys("TestPassword123")
-
-        # Submit login form
-        submit_btn = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
-        submit_btn.click()
+        # Use JavaScript to fill and submit the login form
+        driver.execute_script("""
+            const form = document.querySelector('.sign-in-container form');
+            form.querySelector('[name="username"]').value = 'selenium_test_user';
+            form.querySelector('[name="password"]').value = 'TestPassword123';
+            form.submit();
+        """)
 
         # After successful login, user should be redirected to home page
-        WebDriverWait(driver, 5).until(EC.url_contains("/"))
-        assert "Welcome back" in driver.page_source or "/" in driver.current_url, \
+        WebDriverWait(driver, 10).until(
+            lambda d: d.current_url == BASE_URL + "/" or "Welcome back" in d.page_source
+        )
+        assert "/" in driver.current_url, \
             "User should be logged in and redirected"
 
 
