@@ -188,17 +188,14 @@
         <a href="/predict" class="nav-link text-slate-600 hover:text-emerald-700 transition-colors">Analysis</a>
       </div>
 
-      <!-- Auth Buttons (Right) -->
       <div class="flex items-center gap-4">
         {% if session.get("user_id") %}
-          <a href="/logout" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log Out</a>
-          <a href="/dashboard" class="px-5 py-2 bg-emerald-600 text-white text-sm font-semibold rounded-lg shadow-sm hover:bg-emerald-700 transition-all active:scale-[0.98]">
-            Dashboard
+          <a href="/logout" class="px-5 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg shadow-sm hover:bg-slate-800 transition-all active:scale-[0.98]">
+            Log Out
           </a>
         {% else %}
-          <a href="/login" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log In</a>
-          <a href="/register" class="px-5 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg shadow-sm hover:bg-slate-800 transition-all active:scale-[0.98]">
-            Get Started
+          <a href="/login" class="px-5 py-2 bg-emerald-600 text-white text-sm font-semibold rounded-lg shadow-sm hover:bg-emerald-700 transition-all active:scale-[0.98]">
+            Log In
           </a>
         {% endif %}
       </div>

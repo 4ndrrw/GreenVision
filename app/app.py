@@ -7,7 +7,8 @@ from app.routes.api_routes import api_bp
 
 def create_app(test_config=None):
     app = Flask(__name__, template_folder='templates', static_folder='static')
-    app.secret_key = os.urandom(24)
+    # FIXED: Use a static key for dev so sessions persist across reloads
+    app.secret_key = 'dev-secret-key-greenvision-ai'
 
     # Base configuration
     basedir = os.path.abspath(os.path.dirname(__file__))
