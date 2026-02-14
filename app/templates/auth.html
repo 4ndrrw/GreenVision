@@ -691,6 +691,19 @@
       }
     });
   }
+
+  // Enter key moves to next input field instead of submitting
+  document.querySelectorAll("form").forEach((form) => {
+    const inputs = Array.from(form.querySelectorAll("input"));
+    inputs.forEach((input, idx) => {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && idx < inputs.length - 1) {
+          e.preventDefault();
+          inputs[idx + 1].focus();
+        }
+      });
+    });
+  });
 </script>
 
 {% endblock %}
