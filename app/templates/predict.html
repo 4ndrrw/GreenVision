@@ -786,6 +786,7 @@
 
       init() {
         window.addEventListener('prediction-complete', (e) => {
+           {% if session.get("user_id") %}
            const r = e.detail;
            // Add new record to top
            this.records.unshift({
@@ -797,6 +798,7 @@
               image_url: r.image_url,
               inference_time: r.latency
            });
+           {% endif %}
         });
       },
 

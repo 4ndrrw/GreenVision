@@ -100,7 +100,7 @@ def predict():
         # Extract prediction
         predictions = response.json()["predictions"][0]
         class_idx = int(np.argmax(predictions))
-        result_label = CLASSES[class_idx]
+        result_label = CLASSES[class_idx].replace('_', ' ')
         confidence = float(predictions[class_idx])
 
         # ----------------------------
