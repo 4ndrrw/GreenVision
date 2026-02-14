@@ -1,6 +1,7 @@
 # Define the order of operations for the pipeline
 stages:
   - test
+  - gui_test
 
 # Define the job that runs your Python tests
 run_unit_tests:
@@ -15,7 +16,7 @@ run_unit_tests:
   
   # The actual execution logic
   script:
-    - python -m pytest -v --cov=app --junitxml=report.xml tests/
+    - python -m pytest -v --cov=app --junitxml=report.xml tests/test_routes.py tests/test_auth.py tests/test_api.py
     
   # Regex to extract the total coverage percentage from the terminal output
   coverage: '/TOTAL.*\s+(\d+[\d\.]*%)/'
@@ -26,3 +27,19 @@ run_unit_tests:
     reports:
       junit: report.xml
     expire_in: 7 days
+
+# Part 5: RPA – Selenium GUI Automation Tests
+selenium_gui_tests:
+  stage: gui_test
+  image: python:3.10-slim
+
+  before_script:
+    # Install Chromium browser and ChromeDriver for headless GUI testing
+    - apt-get update && apt-get install -y chromium chromium-driver
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+
+  script:
+    - python -m pytest -v tests/test_selenium.py
+
+  allow_failure: true  # Bonus section – don't block pipeline on failure
