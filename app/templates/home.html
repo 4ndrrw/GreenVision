@@ -192,11 +192,7 @@
 </section>
 
 <!-- ================= 3. FIELD CHALLENGES (SCROLLY-TELLING) ================= -->
-<section id="challenges" class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-slate-100">
-    <div class="mb-20 max-w-2xl">
-        <h2 class="text-sm font-bold text-emerald-600 tracking-wider uppercase mb-3">Field Challenges</h2>
-        <h3 class="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">Solving Real-World<br>Sorting Bottlenecks</h3>
-    </div>
+<section id="challenges" class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 border-t border-slate-100">
 
     <!-- 
       GSAP Trigger Context:
@@ -205,10 +201,17 @@
     <div class="grid lg:grid-cols-2 gap-16" id="field-challenges-trigger">
         
         <!-- Left: Sticky Text (Changes as you scroll) -->
-        <div class="hidden lg:block h-[calc(100vh-200px)] sticky top-32 flex flex-col justify-center relative">
+        <div class="hidden lg:block sticky top-[18rem] self-start">
             
-            <!-- Absolute Positioning for cleaner cross-fades -->
-            <div id="challenge-text-1" class="challenge-text absolute top-0 left-0 w-full transition-opacity duration-500">
+            <!-- Section Header (inside sticky so it stays) -->
+            <div class="mb-12 max-w-2xl">
+                <h2 class="text-sm font-bold text-emerald-600 tracking-wider uppercase mb-3">Field Challenges</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">Solving Real-World<br>Sorting Bottlenecks</h3>
+            </div>
+
+            <!-- Challenge texts with cross-fade -->
+            <div class="relative min-h-[200px]">
+                <div id="challenge-text-1" class="challenge-text absolute top-0 left-0 w-full transition-opacity duration-500">
                 <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 mb-6">
                     <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
                 </div>
@@ -237,10 +240,11 @@
                     Replace subjective human judgment with a centralized, data-driven standard. Ensure every harvest meets the exact same quality criteria.
                 </p>
             </div>
-        </div>
+            </div> <!-- end relative min-h wrapper -->
+        </div> <!-- end sticky column -->
 
         <!-- Right: Scrolling Cards (Triggers changes on left) -->
-        <div class="space-y-[35vh] pb-[35vh] pt-[10vh]">
+        <div class="space-y-[60vh] pb-[60vh] pt-[15vh]">
             <!-- Card 1 -->
             <div class="scroll-card h-[400px] bg-indigo-50 rounded-3xl p-8 flex items-center justify-center border border-indigo-100" data-index="1">
                <img src="{{ url_for('static', filename='img/broccoli.jpg') }}" class="rounded-2xl shadow-xl transform rotate-3 hover:rotate-0 transition duration-500 max-w-[80%]" alt="Ambiguity Example">
@@ -544,8 +548,8 @@
     cards.forEach((card, index) => {
         ScrollTrigger.create({
             trigger: card,
-            start: "top 60%",   // Trigger slightly below center (earlier as it comes up)
-            end: "bottom 60%",  // Keep consistent
+            start: "top 50%",   // Trigger at center of viewport
+            end: "bottom 50%",  // Keep consistent
             onEnter: () => fadeInText(index),
             onEnterBack: () => fadeInText(index),
         });
