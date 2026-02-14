@@ -126,11 +126,11 @@
     }
 
     /* Enables animated underline effect on nav links */
-    nav.primary-nav a {
+    nav.primary-nav a.nav-link {
       position: relative;
     }
 
-    nav.primary-nav a::after {
+    nav.primary-nav a.nav-link::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -142,7 +142,7 @@
     }
 
     /* Underline expands from center on hover */
-    nav.primary-nav a:hover::after {
+    nav.primary-nav a.nav-link:hover::after {
       width: 100%;
       left: 0;
     }
